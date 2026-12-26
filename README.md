@@ -41,7 +41,7 @@ On Windows 10 the tray is read from Explorer's toolbar controls. Windows 11 22H2
 
 1. Download `TrayRevive-vX.Y.Z-win-x64.zip` from [Releases](../../releases). Each zip has a `.sha256` file next to it; compare it with the output of `Get-FileHash TrayRevive-vX.Y.Z-win-x64.zip`.
 2. Extract the zip to a folder. TrayRevive elevates its own executable when a program needs administrator rights, so a folder that only administrators can write to is the safer place.
-3. Run `TrayRevive.exe`. To start it with Windows, tick "Windows ile başlat" in its tray menu.
+3. Run `TrayRevive.exe`. To start it with Windows, tick "Start with Windows" in its tray menu.
 
 ### Upgrading from Tepsi Koruyucu
 

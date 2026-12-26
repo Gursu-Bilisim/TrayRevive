@@ -23,10 +23,10 @@
 
 Not released on its own; included in 0.5.0.
 
-- "Çalışmayanları başlat" starts every program from the snapshot that is not running, one at a time, waiting for total CPU usage to fall below a threshold (default 50 %, 5-60 seconds between programs).
+- "Start missing apps" starts every program from the snapshot that is not running, one at a time, waiting for total CPU usage to fall below a threshold (default 50 %, 5-60 seconds between programs).
 - A selection screen before a snapshot is saved, with sortable columns, replaces the keep-or-drop question.
 - Application icon drawn separately for each size from 16 to 256 pixels; the tray icon matches the display scale.
-- "Görev çubuğu" and "Ekran" columns, and an information line listing the detected taskbars.
+- "Taskbar" and "Display" columns, and an information line listing the detected taskbars.
 - DisplayFusion's per-monitor taskbars and Windows' secondary taskbars are polled for freezes.
 
 ## 0.3.0 - 2026-12-11
