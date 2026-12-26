@@ -29,9 +29,9 @@ namespace TrayRevive.Arayuz
         /// <summary>Tema seçenekleri: kod ve görünen ad.</summary>
         public static readonly (string Kod, string Ad)[] Secenekler =
         {
-            ("otomatik", "Windows'u izle"),
-            ("acik", "Açık"),
-            ("koyu", "Koyu")
+            ("otomatik", Dil.M("Follow Windows")),
+            ("acik", Dil.M("Light")),
+            ("koyu", Dil.M("Dark"))
         };
 
         /// <summary>Görev çubuğu ve tepsi açık temada mı. Değer yoksa (eski Windows 10) görev çubuğu koyudur.</summary>

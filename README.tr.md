@@ -8,7 +8,14 @@ Windows'un bildirim alanından (tepsiden) kaybolan simgeleri, mümkünse uygulam
 
 Explorer yeniden başladığında ya da çöktüğünde Windows bütün programlara `TaskbarCreated` iletisini yayınlar; programlar bu iletiyle simgelerini tepsiye yeniden ekler. İletiyi kaçıran ya da işlemeyen program, yeniden başlatılana kadar simgesini kaybeder. TrayRevive tepsinin anlık görüntüsünü tutar, kaybolan simgeyi fark eder ve onu iki adımda geri getirmeye çalışır: önce `TaskbarCreated` iletisini doğrudan programın kendi pencerelerine gönderir; bu işe yaramazsa ve siz onaylarsanız programı ilk başlatıldığı komut satırıyla yeniden başlatır.
 
-Arayüz Türkçedir.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/main-dark.png">
+    <img src="docs/images/main-light.png" alt="TrayRevive ana penceresi ve tepsi simgelerinin listesi">
+  </picture>
+</p>
+<p align="center"><img src="docs/images/snapshot.png" alt="Anlık görüntüde kalacak simgelerin seçilmesi"></p>
+<p align="center"><img src="docs/images/tray-menu.png" alt="TrayRevive tepsi menüsü"></p>
 
 ## Özellikler
 
@@ -21,6 +28,7 @@ Arayüz Türkçedir.
 - **Diğer görev çubukları.** DisplayFusion'ın her ekrana koyduğu görev çubukları ve Windows'un kendi ikincil görev çubukları da donmalara karşı yoklanır; günlükte hangi çubuğun yanıt vermediği ayrı görünür.
 - **Mağaza uygulamaları.** MSIX uygulamaları ve onların başlangıç görevi ya da tam güvenli bileşenleri paket kimliğiyle başlatılır.
 - **Açık ve koyu tema.** Tepsi simgesinin beş renk takımı var; açık ve koyu görev çubuğu için ayrı takım seçersiniz, simge Windows ayarını izler. Programın teması açık, koyu ya da "Windows'u izle" olarak seçilir: pencereler Windows'un uygulama temasını, tepsi menüsü Windows'un kendi tepsi menüleri gibi görev çubuğunun temasını izler. Windows 10'da da çalışır.
+- **İngilizce ve Türkçe.** Dil Windows'u izler ya da Ayarlar > Görünüm'de seçilir. Çeviriler `Diller/` klasöründeki gettext `.po` dosyalarıdır.
 
 ## Gereksinimler
 
@@ -61,6 +69,16 @@ dotnet build -c Release
 ya da `DERLE.bat` dosyasına çift tıklayın. Çıktı: `bin\Release\net10.0-windows\TrayRevive.exe`. NuGet paketi kullanılmaz. `v` ile başlayan her etiket GitHub Actions'ta derlenir ve Releases sayfasında yayımlanır.
 
 TrayRevive'ın tepsiyi nasıl okuduğu, Explorer'ın yeniden başladığını nasıl anladığı ve programları nasıl başlattığı [docs/TEKNIK.md](docs/TEKNIK.md) belgesinde ayrıntılı anlatılıyor.
+
+## Çeviriler
+
+Koddaki metinler İngilizcedir. Diğer her dil `Diller/` klasöründe bir gettext dosyasıdır (`Diller/tr.po` gibi) ve exe'nin içine gömülür. Yeni bir dil eklemek için:
+
+1. `python Diller/sablon_uret.py` ile `Diller/TrayRevive.pot` şablonunu güncelleyin.
+2. Şablondan `Diller/<kod>.po` dosyasını (örnek: `de.po`) bir `.po` düzenleyicisiyle, örneğin [Poedit](https://poedit.net/) ile oluşturup çevirin.
+3. Derleyin. Dil, Ayarlar > Görünüm'de kendi adıyla görünür.
+
+`sablon_uret.py` her `.po` dosyasında henüz çevrilmemiş metinleri de listeler. Çevrilmemiş metinler İngilizce görünür.
 
 ## Lisans
 

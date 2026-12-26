@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -34,6 +35,52 @@ namespace TrayRevive.Arayuz
             f.FormClosing += (s, e) => Sakla(f, ad);
             // Ana pencere kapatılınca kapanmaz, gizlenir; o zaman FormClosing'e ulaşılmayabilir
             f.VisibleChanged += (s, e) => { if (!f.Visible && f.IsHandleCreated) Sakla(f, ad); };
+        }
+
+        /// <summary>
+        /// Listenin sütun genişliklerini saklar ve geri yükler. DataGridView sütunlarını ekranın ölçeğine göre
+        /// büyütmez; genişlikler burada 100% ölçekteki piksel olarak tutulur ve pencerenin bulunduğu ekranın ölçeğiyle
+        /// uygulanır. Kodda verilen genişlikler varsayılandır. Tutulan değer yalnızca kullanıcı bir sütunu
+        /// genişletip daraltınca değişir, bu yüzden ekranlar arasında gidip gelmek yuvarlama hatası biriktirmez.
+        /// </summary>
+        public static void SutunlariBagla(Form f, DataGridView izgara)
+        {
+            var genislikler = new Dictionary<string, int>();
+            foreach (DataGridViewColumn c in izgara.Columns)
+            {
+                genislikler[c.Name] = c.Width;
+                if (ayar?.SutunGenislikleri != null && ayar.SutunGenislikleri.TryGetValue(c.Name, out int g) && g >= 10 && g <= 4000)
+                    genislikler[c.Name] = g;
+            }
+
+            bool uygulaniyor = false;
+            void Uygula()
+            {
+                if (f.IsDisposed) return;
+                double o = Olcek(f);
+                uygulaniyor = true;
+                try
+                {
+                    foreach (DataGridViewColumn c in izgara.Columns)
+                        c.Width = Math.Max(c.MinimumWidth, (int)Math.Round(genislikler[c.Name] * o));
+                }
+                finally { uygulaniyor = false; }
+            }
+
+            f.Load += (s, e) => Uygula();
+            f.Shown += (s, e) => Uygula();
+            // Ölçek değişirken WinForms denetimleri yeniden boyutlar; sütunlar o iş bitince ayarlanır
+            f.DpiChanged += (s, e) => { if (f.IsHandleCreated) f.BeginInvoke(new Action(Uygula)); };
+
+            // Sürükleme bitince bir kez gelir. Program dışarıdan kapatılırsa da kaybolmasın diye hemen yazılır.
+            izgara.ColumnWidthChanged += (s, e) =>
+            {
+                if (uygulaniyor || ayar == null) return;
+                genislikler[e.Column.Name] = (int)Math.Round(e.Column.Width / Olcek(f));
+                ayar.SutunGenislikleri ??= new Dictionary<string, int>();
+                ayar.SutunGenislikleri[e.Column.Name] = genislikler[e.Column.Name];
+                try { kaydet?.Invoke(); } catch (Exception x) { Gunluk.Yaz(Dil.M("Could not save window position: ") + x.Message); }
+            };
         }
 
         static double Olcek(Form f) => f.DeviceDpi / 96.0;
@@ -119,7 +166,7 @@ namespace TrayRevive.Arayuz
             ayar.Pencereler ??= new System.Collections.Generic.Dictionary<string, PencereYeri>();
             if (ayar.Pencereler.TryGetValue(ad, out var eski) && eski.Esit(yeni)) return;
             ayar.Pencereler[ad] = yeni;
-            try { kaydet?.Invoke(); } catch (Exception e) { Gunluk.Yaz("Pencere yeri kaydedilemedi: " + e.Message); }
+            try { kaydet?.Invoke(); } catch (Exception e) { Gunluk.Yaz(Dil.M("Could not save window position: ") + e.Message); }
         }
     }
 }

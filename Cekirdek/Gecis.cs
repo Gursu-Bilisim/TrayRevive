@@ -50,12 +50,11 @@ namespace TrayRevive.Cekirdek
                     sayi++;
                 }
                 File.WriteAllText(Path.Combine(EskiKlasor, "TASINDI.txt"),
-                    $"Bu klasördeki dosyalar {DateTime.Now:yyyy-MM-dd HH:mm} tarihinde TrayRevive tarafından{Environment.NewLine}" +
-                    $"{yeni}{Environment.NewLine}klasörüne kopyalandı. TrayRevive artık orayı kullanıyor; bu klasörü silebilirsiniz.{Environment.NewLine}",
+                    Dil.M("The files in this folder were copied by TrayRevive on {0:yyyy-MM-dd HH:mm} to{1}{2}{3}TrayRevive now uses that folder; you can delete this one.{4}", DateTime.Now, Environment.NewLine, yeni, Environment.NewLine, Environment.NewLine),
                     Encoding.UTF8);
-                Gunluk.Yaz($"Tepsi Koruyucu'nun verileri kopyalandı: {sayi} dosya, {EskiKlasor} -> {yeni}. Eski klasör yerinde bırakıldı.");
+                Gunluk.Yaz(Dil.M("Tepsi Koruyucu data copied: {0} files, {1} -> {2}. The old folder was left in place.", sayi, EskiKlasor, yeni));
             }
-            catch (Exception e) { Gunluk.Yaz("Tepsi Koruyucu'nun verileri kopyalanamadı: " + e.Message); }
+            catch (Exception e) { Gunluk.Yaz(Dil.M("Could not copy Tepsi Koruyucu data: ") + e.Message); }
         }
 
         /// <summary>Eski adın kendini yok sayan girdisi varsa yenisini ekler. Değişiklik olduysa true.</summary>
@@ -84,13 +83,13 @@ namespace TrayRevive.Cekirdek
                 using (var onay = Registry.CurrentUser.OpenSubKey(ONAY, true)) onay?.DeleteValue(ESKI_AD, false);
                 if (devreDisi)
                 {
-                    Gunluk.Yaz("Tepsi Koruyucu'nun açılış kaydı Görev Yöneticisi'nde devre dışıydı; kaldırıldı, yenisi eklenmedi");
+                    Gunluk.Yaz(Dil.M("The Tepsi Koruyucu startup entry was disabled in Task Manager; it was removed and no new one was added"));
                     return;
                 }
                 if (run.GetValue(yeniAd) == null) run.SetValue(yeniAd, komut);
-                Gunluk.Yaz($"Açılış kaydı Tepsi Koruyucu adından {yeniAd} adına taşındı: {komut}");
+                Gunluk.Yaz(Dil.M("Startup entry moved from Tepsi Koruyucu to {0}: {1}", yeniAd, komut));
             }
-            catch (Exception e) { Gunluk.Yaz("Açılış kaydı taşınamadı: " + e.Message); }
+            catch (Exception e) { Gunluk.Yaz(Dil.M("Could not move the startup entry: ") + e.Message); }
         }
     }
 }

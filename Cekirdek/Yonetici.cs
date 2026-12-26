@@ -66,7 +66,7 @@ namespace TrayRevive.Cekirdek
             // İş komut satırıyla geçer, dosyayla değil: yardımcı yönetici yetkisiyle çalıştığı için
             // okuduğu bilgiyi başka bir normal yetkili sürecin araya girip değiştirmesine yer kalmasın
             string veri = Convert.ToBase64String(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(i, Secenekler)));
-            if (veri.Length > 30000) return "komut satırı yardımcıya geçirilemeyecek kadar uzun";
+            if (veri.Length > 30000) return Dil.M("command line too long to pass to the helper");
             var psi = new ProcessStartInfo(Environment.ProcessPath, ANAHTAR + " " + veri)
             {
                 UseShellExecute = true,
@@ -76,26 +76,26 @@ namespace TrayRevive.Cekirdek
             try
             {
                 using var p = Process.Start(psi);
-                if (p == null) return "yönetici yardımcısı açılamadı";
+                if (p == null) return Dil.M("could not open the administrator helper");
                 p.WaitForExit();
                 return Aciklama(p.ExitCode);
             }
             catch (Win32Exception e) when (e.NativeErrorCode == 1223)   // ERROR_CANCELLED
             {
-                return "yönetici izni verilmedi";
+                return Dil.M("administrator approval was not given");
             }
-            catch (Exception e) { return "yönetici yardımcısı açılamadı: " + e.Message; }
+            catch (Exception e) { return Dil.M("could not open the administrator helper: ") + e.Message; }
         }
 
         static string Aciklama(int kod) => kod switch
         {
             TAMAM => null,
-            KAPATILAMADI => "yönetici yetkisiyle de kapatılamadı, başlatılmadı",
-            BASLATILAMADI => "yönetici yetkisiyle başlatılamadı (ayrıntı günlükte)",
-            ILETI_ULASMADI => "ileti hiçbir pencereye ulaşmadı",
-            YETKI_YOK => "yardımcı yönetici yetkisi alamadı",
-            GECERSIZ => "yardımcıya geçersiz iş gönderildi",
-            _ => "yönetici yardımcısı beklenmeyen kodla bitti: " + kod
+            KAPATILAMADI => Dil.M("could not be closed even with administrator rights, not started"),
+            BASLATILAMADI => Dil.M("could not be started with administrator rights (details in the log)"),
+            ILETI_ULASMADI => Dil.M("the message reached no window"),
+            YETKI_YOK => Dil.M("the helper did not get administrator rights"),
+            GECERSIZ => Dil.M("an invalid job was sent to the helper"),
+            _ => Dil.M("the administrator helper ended with an unexpected code: ") + kod
         };
 
         /// <summary>Program.Main'den, /yonetici parametresiyle açılan kopyada çağrılır.</summary>
@@ -105,7 +105,7 @@ namespace TrayRevive.Cekirdek
             {
                 if (!Environment.IsPrivilegedProcess)
                 {
-                    Gunluk.Yaz("Yönetici yardımcısı: yönetici yetkisi yok, iş yapılmadı");
+                    Gunluk.Yaz(Dil.M("Administrator helper: no administrator rights, nothing done"));
                     return YETKI_YOK;
                 }
                 if (args.Length < 2) return GECERSIZ;
@@ -114,7 +114,7 @@ namespace TrayRevive.Cekirdek
             }
             catch (Exception e)
             {
-                Gunluk.Yaz("Yönetici yardımcısı: " + e.Message);
+                Gunluk.Yaz(Dil.M("Administrator helper: ") + e.Message);
                 return GECERSIZ;
             }
         }
@@ -123,7 +123,7 @@ namespace TrayRevive.Cekirdek
         {
             if (i == null || string.IsNullOrEmpty(i.Yol) || !Path.IsPathFullyQualified(i.Yol) || !File.Exists(i.Yol))
             {
-                Gunluk.Yaz($"Yönetici yardımcısı: geçersiz iş ({i?.SurecAdi ?? "iş yok"}, {i?.Yol})");
+                Gunluk.Yaz(Dil.M("Administrator helper: invalid job ({0}, {1})", i?.SurecAdi ?? Dil.M("no job"), i?.Yol));
                 return GECERSIZ;
             }
             var k = i.Kayit();
@@ -133,7 +133,7 @@ namespace TrayRevive.Cekirdek
                 case Islem.Ileti:
                 {
                     var r = Surecler.IletiGonder(k);
-                    Gunluk.Yaz($"Yönetici yardımcısı: TaskbarCreated -> {k.SurecAdi}: {r.Pencere} pencere, {r.Gonderilen} gönderildi");
+                    Gunluk.Yaz(Dil.M("Administrator helper: TaskbarCreated -> {0}: {1} windows, {2} sent", k.SurecAdi, r.Pencere, r.Gonderilen));
                     return r.Gonderilen > 0 ? TAMAM : ILETI_ULASMADI;
                 }
 
@@ -142,7 +142,7 @@ namespace TrayRevive.Cekirdek
                     var kalan = Surecler.Kapat(Surecler.YoldakiSurecler(k.Yol), Math.Max(1, i.KapanmaBeklemesiSn));
                     if (kalan.Count > 0)
                     {
-                        Gunluk.Yaz($"Yönetici yardımcısı: kapatılamadı, başlatılmadı: {k.SurecAdi} ({string.Join(", ", kalan)})");
+                        Gunluk.Yaz(Dil.M("Administrator helper: could not close, not started: {0} ({1})", k.SurecAdi, string.Join(", ", kalan)));
                         return KAPATILAMADI;
                     }
                     goto case Islem.Baslat;
@@ -152,8 +152,8 @@ namespace TrayRevive.Cekirdek
                 {
                     string hata = Surecler.Baslat(k);
                     Gunluk.Yaz(hata == null
-                        ? $"Yönetici yardımcısı: başlatıldı: {k.SurecAdi}"
-                        : $"Yönetici yardımcısı: başlatılamadı: {k.SurecAdi} - {hata}");
+                        ? Dil.M("Administrator helper: started: {0}", k.SurecAdi)
+                        : Dil.M("Administrator helper: could not start: {0} - {1}", k.SurecAdi, hata));
                     return hata == null ? TAMAM : BASLATILAMADI;
                 }
             }

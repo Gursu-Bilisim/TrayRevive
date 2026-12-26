@@ -40,23 +40,23 @@ namespace TrayRevive.Arayuz
             Gecis.BaslangicKaydiniTasi(BASLANGIC_DEGERI, $"\"{Application.ExecutablePath}\" /arka");
 
             var menu = new ContextMenuStrip();
-            menu.Items.Add("Pencereyi aç", null, (s, e) => PencereyiGoster());
-            menu.Items.Add("Anlık görüntü al", null, async (s, e) => await AnlikGoruntuAl(true));
-            menu.Items.Add("Şimdi denetle", null, (s, e) => Izleyici.Uyandir());
-            menu.Items.Add("Ayarlar...", null, async (s, e) =>
+            menu.Items.Add(Dil.M("Open window"), null, (s, e) => PencereyiGoster());
+            menu.Items.Add(Dil.M("Take snapshot"), null, async (s, e) => await AnlikGoruntuAl(true));
+            menu.Items.Add(Dil.M("Check now"), null, (s, e) => Izleyici.Uyandir());
+            menu.Items.Add(Dil.M("Settings..."), null, async (s, e) =>
             {
                 PencereyiGoster();
                 try { await form.AyarlariAc(AyarlarForm.YOK_SAYILANLAR); }
                 catch (Exception ex) { MessageBox.Show(ex.Message, "TrayRevive", MessageBoxButtons.OK, MessageBoxIcon.Error); }
             });
             menu.Items.Add(new ToolStripSeparator());
-            windowsIleBaslat = new ToolStripMenuItem("Windows ile başlat") { Checked = BaslangictaMi() };
+            windowsIleBaslat = new ToolStripMenuItem(Dil.M("Start with Windows")) { Checked = BaslangictaMi() };
             windowsIleBaslat.Click += (s, e) => BaslangiciAyarla(!windowsIleBaslat.Checked);
             menu.Items.Add(windowsIleBaslat);
-            menu.Items.Add("Veri klasörünü aç", null, (s, e) => KlasoruAc());
-            menu.Items.Add("Tanı dosyası oluştur", null, async (s, e) => await TaniOlustur());
+            menu.Items.Add(Dil.M("Open data folder"), null, (s, e) => KlasoruAc());
+            menu.Items.Add(Dil.M("Create diagnostics file"), null, async (s, e) => await TaniOlustur());
             menu.Items.Add(new ToolStripSeparator());
-            menu.Items.Add("Çıkış", null, (s, e) => Cik());
+            menu.Items.Add(Dil.M("Exit"), null, (s, e) => Cik());
 
             Tema.TepsiMenusunuKaydet(menu);
             simge = new NotifyIcon
@@ -74,7 +74,7 @@ namespace TrayRevive.Arayuz
             Izleyici.Karsilastirildi += satirlar => form?.SatirlariGoster(satirlar);
             Izleyici.YenidenBaslamaIslendi += RaporuGoster;
             Izleyici.YeniEksikler += eksikler =>
-                Balon($"{eksikler.Count} uygulamanın simgesi eksik",
+                Balon(Dil.M("{0} apps have a missing icon", eksikler.Count),
                       string.Join(", ", eksikler.Take(6)) + (eksikler.Count > 6 ? " ..." : ""),
                       ToolTipIcon.Warning, PencereyiGoster);
             Izleyici.Baslat();
@@ -95,11 +95,11 @@ namespace TrayRevive.Arayuz
         {
             form?.RaporYaz(r);
             if (r.HalaEksikler.Count > 0)
-                Balon($"Explorer yeniden başladı, {r.HalaEksikler.Count} simge geri gelmedi",
-                      r.Neden + ". Ayrıntı için tıklayın.", ToolTipIcon.Warning, PencereyiGoster);
+                Balon(Dil.M("Explorer restarted, {0} icons did not come back", r.HalaEksikler.Count),
+                      r.Neden + Dil.M(". Click for details."), ToolTipIcon.Warning, PencereyiGoster);
             else if (r.IletiyleGelenler.Count > 0)
-                Balon("Explorer yeniden başladı",
-                      $"{r.IletiyleGelenler.Count} simge yeniden başlatmadan geri getirildi. {r.Neden}.", ToolTipIcon.Info);
+                Balon(Dil.M("Explorer restarted"),
+                      Dil.M("{0} icons came back without restarting the apps. {1}.", r.IletiyleGelenler.Count, r.Neden), ToolTipIcon.Info);
         }
 
         // ------------------------------------------------------------------ anlık görüntü
@@ -109,7 +109,7 @@ namespace TrayRevive.Arayuz
             // Açılışta başlayan uygulamalar simgelerini eklesin diye bilgisayar açıldıktan sonra beklenir
             long acikKalma = Environment.TickCount64 / 1000;
             long kalan = Math.Max(5, Ayar.IlkGoruntuBeklemesiSn - acikKalma);
-            Gunluk.Yaz($"Anlık görüntü yok; {kalan} saniye sonra ilk görüntü alınacak");
+            Gunluk.Yaz(Dil.M("No snapshot; the first snapshot will be taken in {0} seconds", kalan));
             ilkGoruntuZamanlayici.Interval = (int)(kalan * 1000);
             ilkGoruntuZamanlayici.Tick += async (s, e) =>
             {
@@ -128,7 +128,7 @@ namespace TrayRevive.Arayuz
             var tepsi = await Izleyici.OkuAsync();
             if (tepsi.Count == 0)
             {
-                if (sor) MessageBox.Show("Tepsi okunamadı; görev çubuğu yanıt vermiyor olabilir.", "TrayRevive",
+                if (sor) MessageBox.Show(Dil.M("Could not read the tray; the taskbar may not be responding."), "TrayRevive",
                                          MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
@@ -158,14 +158,14 @@ namespace TrayRevive.Arayuz
                 var cikarilanlar = yeni.Simgeler.Concat(disarida).Except(secim.Secilenler)
                                        .Select(k => k.Anahtar).ToList();
                 yeni.Simgeler = secim.Secilenler.Concat(gizliKalanlar).ToList();
-                if (cikarilanlar.Count > 0) Gunluk.Yaz("Anlık görüntüden çıkarılan: " + string.Join(", ", cikarilanlar));
+                if (cikarilanlar.Count > 0) Gunluk.Yaz(Dil.M("Removed from the snapshot: ") + string.Join(", ", cikarilanlar));
             }
 
             Goruntu = yeni;
             Izleyici.Goruntu = yeni;
             Depo.GoruntuyuYaz(yeni);
-            Gunluk.Yaz($"Anlık görüntü alındı: {yeni.Simgeler.Count} simge ({yeni.Okuyucu})");
-            Balon("Anlık görüntü alındı", $"{yeni.Simgeler.Count} simge kaydedildi.", ToolTipIcon.Info);
+            Gunluk.Yaz(Dil.M("Snapshot taken: {0} icons ({1})", yeni.Simgeler.Count, yeni.Okuyucu));
+            Balon(Dil.M("Snapshot taken"), Dil.M("{0} icons saved.", yeni.Simgeler.Count), ToolTipIcon.Info);
             form?.GoruntuBilgisiniYaz();
             Izleyici.Uyandir();
         }
@@ -214,7 +214,7 @@ namespace TrayRevive.Arayuz
 
         public static void GunluguAc()
         {
-            if (!System.IO.File.Exists(Gunluk.Yol)) Gunluk.Yaz("Günlük oluşturuldu");
+            if (!System.IO.File.Exists(Gunluk.Yol)) Gunluk.Yaz(Dil.M("Log created"));
             Process.Start(new ProcessStartInfo(Gunluk.Yol) { UseShellExecute = true });
         }
 
@@ -228,7 +228,7 @@ namespace TrayRevive.Arayuz
         public void KendiniYenidenBaslat()
         {
             bool pencereAcik = form != null && !form.IsDisposed && form.Visible;
-            Gunluk.Yaz("Tema değişikliği için program yeniden başlatılıyor");
+            Gunluk.Yaz(Dil.M("Restarting the program to apply the new settings"));
             try
             {
                 Process.Start(new ProcessStartInfo(Application.ExecutablePath, "/yeniden" + (pencereAcik ? "" : " /arka"))
@@ -236,7 +236,7 @@ namespace TrayRevive.Arayuz
             }
             catch (Exception e)
             {
-                MessageBox.Show("Program yeniden başlatılamadı: " + e.Message, "TrayRevive", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(Dil.M("Could not restart the program: ") + e.Message, "TrayRevive", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             Cik();
@@ -244,7 +244,7 @@ namespace TrayRevive.Arayuz
 
         void Cik()
         {
-            Gunluk.Yaz("Program kapatıldı");
+            Gunluk.Yaz(Dil.M("Program closed"));
             Tema.Degisti -= SimgeyiGuncelle;
             Tema.Durdur();
             Izleyici.Dispose();

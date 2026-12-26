@@ -1,0 +1,1451 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: TrayRevive\n"
+"POT-Creation-Date: 2026-12-26 20:03+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: Arayuz/AnaForm.cs:27
+msgid "Also show apps that are in the tray"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:43
+msgid "Sends the TaskbarCreated message, which Explorer broadcasts when it restarts, to the app's windows without closing the app. An app that handles this message adds its icon back to the tray. Nothing changes for an app that ignores it; that app has to be restarted. A message cannot be sent with normal rights to an app running as administrator; TrayRevive then offers to send it with administrator approval."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:45
+msgid "Closes the app and opens it again with the command line from the snapshot. A close message is sent first; if the app does not close, it is ended. Not applied to protected apps. If the app runs as administrator or is marked for it, Windows asks for administrator approval."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:47
+msgid "Starts an app that is not running, with the command line from the snapshot. Not applied to protected apps. If the app is marked to run as administrator, Windows asks for administrator approval."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:49
+msgid "Starts every app from the snapshot that is not running (except protected ones), one at a time. Before each app it waits for total CPU usage to fall below the threshold; the threshold and timings are in Settings > Timings. While it runs, the button becomes Stop."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:51
+msgid "Start and Restart open this app with administrator rights; Windows asks for administrator approval (UAC) each time. For apps that need administrator rights (a normal start fails with error 740). Not applied to Store apps."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:66
+#: Arayuz/AnaForm.cs:157
+msgid "Refresh"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:67
+#: Arayuz/AnaForm.cs:145
+#: Arayuz/TepsiUygulamasi.cs:44
+msgid "Take snapshot"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:68
+#: Arayuz/AnaForm.cs:154
+#: Arayuz/AnaForm.cs:228
+#: Arayuz/AnaForm.cs:289
+msgid "Send icon message"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:70
+#: Arayuz/AnaForm.cs:159
+#: Arayuz/AnaForm.cs:164
+#: Arayuz/AnaForm.cs:763
+msgid "Start missing apps"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:77
+msgid "Right-click a row to restart or start an app."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:144
+msgid "File"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:147
+msgid "Open log"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:148
+#: Arayuz/TepsiUygulamasi.cs:56
+msgid "Open data folder"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:150
+msgid "Close window"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:151
+msgid "The program keeps running in the tray. Exit is in the tray menu."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:153
+msgid "Actions"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:155
+#: Arayuz/AnaForm.cs:226
+#: Arayuz/AnaForm.cs:291
+#: Arayuz/AnaForm.cs:597
+msgid "Restart"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:156
+#: Arayuz/AnaForm.cs:227
+#: Arayuz/AnaForm.cs:294
+#: Arayuz/AnaForm.cs:661
+msgid "Start"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:164
+msgid "Stop sequential start"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:168
+msgid "Settings"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:169
+msgid "Ignored apps..."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:170
+msgid "Apps that are not watched. They do not appear in the list, so they are restored from here."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:171
+msgid "Protected apps..."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:172
+msgid "Apps run as administrator..."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:173
+msgid "Timings and behavior..."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:174
+msgid "Appearance..."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:175
+msgid "Tray icon color for a light and a dark taskbar."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:178
+msgid "About"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:229
+#: Arayuz/AnaForm.cs:251
+#: Arayuz/AnaForm.cs:359
+msgid "Protected"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:231
+msgid "Not closed and reopened, not started when it is not running; only the icon message can be sent."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:233
+msgid "protected"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:234
+#: Arayuz/AnaForm.cs:254
+msgid "Run as administrator"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:236
+msgid "run as administrator"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:237
+#: Arayuz/AnaForm.cs:258
+msgid "Ignore"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:239
+msgid "The app is no longer watched and leaves the list. To undo: Settings > Ignored apps."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:241
+msgid "ignored"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:293
+msgid "The selected apps are protected."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:296
+msgid "The selected apps are protected; start them yourself."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:306
+msgid "{0} {2} the {1} list"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:306
+#: Arayuz/AnaForm.cs:514
+msgid "added to"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:306
+#: Arayuz/AnaForm.cs:514
+msgid "removed from"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:311
+msgid "{0} added to the ignored apps. To undo: Settings > Ignored apps."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:320
+msgid "Setting: "
+msgstr ""
+
+#: Arayuz/AnaForm.cs:327
+msgid "The new language is applied when the program restarts."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:328
+msgid "The new theme was applied to the tray menu at once. Windows get it when the program restarts."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:330
+msgid "Restart TrayRevive now? Watching stops for a few seconds; settings and the snapshot are kept."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:353
+#: Arayuz/AnlikGoruntuForm.cs:52
+msgid "App"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:354
+#: Arayuz/AnlikGoruntuForm.cs:53
+msgid "Status"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:355
+msgid "Taskbar"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:356
+msgid "Display"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:358
+msgid "The first display is where the icon really is: the Windows main taskbar. The others are displays with a DisplayFusion taskbar, where a copy of the icon appears. DisplayFusion can turn off the tray area per taskbar; that setting is not read. Resolutions are in the information line above the list."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:359
+msgid "Not closed and reopened; only the icon message can be sent"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:360
+#: Arayuz/AnlikGoruntuForm.cs:54
+msgid "Tooltip"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:361
+msgid "Start type"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:362
+#: Arayuz/AnlikGoruntuForm.cs:55
+msgid "Path"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:363
+msgid "Command line"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:383
+msgid "choosing"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:385
+msgid "No snapshot. Use \"Take snapshot\" to save the current state of the tray.   Reader: {0}"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:386
+msgid "Snapshot: {0:dd.MM.yyyy HH:mm}, {1} icons.   Reader: {2}"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:388
+msgid "Taskbars: Windows main {0}; "
+msgstr ""
+
+#: Arayuz/AnaForm.cs:401
+msgid "--- Explorer restarted at {0:HH:mm:ss}: {1}"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:403
+msgid "    Still missing: "
+msgstr ""
+
+#: Arayuz/AnaForm.cs:403
+msgid "  -> right-click the row and try \"Restart\""
+msgstr ""
+
+#: Arayuz/AnaForm.cs:405
+msgid "    Message could not be sent because the app runs as administrator: "
+msgstr ""
+
+#: Arayuz/AnaForm.cs:406
+msgid "  -> right-click the row and use \"Send icon message\" to send it with administrator approval"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:411
+msgid "Reading the tray..."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:414
+msgid "As of {0:HH:mm:ss}: {1} missing, {2} not running, {3} not in the snapshot"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:420
+#: Arayuz/AnlikGoruntuForm.cs:66
+msgid "In the tray"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:421
+#: Arayuz/AnlikGoruntuForm.cs:71
+msgid "Running, icon missing"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:422
+#: Arayuz/AnlikGoruntuForm.cs:71
+msgid "Not running"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:423
+msgid "Not in the snapshot (new)"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:428
+msgid "Windows, visible area"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:429
+msgid "Windows, hidden icons"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:439
+msgid "Store app"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:440
+msgid "Store component ({0})"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:441
+msgid "Direct"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:482
+msgid " + DisplayFusion"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:485
+msgid ", admin"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:514
+msgid "{0} {1} the protected list"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:534
+#: Arayuz/AnaForm.cs:590
+msgid "No selected row has an app that is running with its icon missing."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:541
+msgid "{0}: sending TaskbarCreated..."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:543
+msgid "Manual TaskbarCreated -> {0}: {1} windows, {2} sent"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:544
+msgid ", {0} refused"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:553
+msgid "These apps run as administrator, so the message could not be sent with normal rights:\n"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:555
+msgid "\n\nSend it with administrator approval? Windows asks for approval for each app."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:559
+msgid "{0}: sending TaskbarCreated with administrator approval..."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:561
+msgid "TaskbarCreated with administrator approval -> {0}: {1}"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:561
+msgid "sent"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:566
+msgid "Waiting 8 seconds for the icons to come back..."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:573
+msgid "Manual message result: {0} came back, {1} still missing"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:574
+msgid "Icon came back:\n"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:575
+msgid "Still missing (you can try restarting):\n"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:576
+msgid "Message not sent because of administrator rights:\n"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:589
+msgid "All selected apps are protected. Protected apps are not closed and reopened:\n"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:593
+msgid "These apps will be closed and opened again:\n"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:594
+msgid "\n\nA close message is sent to their windows first; apps that do not close within {0} seconds are ended."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:595
+#: Arayuz/AnaForm.cs:717
+msgid "\n\nSkipped because they are protected:\n"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:596
+#: Arayuz/AnaForm.cs:660
+#: Arayuz/AnaForm.cs:718
+msgid "\n\nContinue?"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:613
+msgid "Restarting {0} as administrator; Windows may ask for approval..."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:617
+msgid "Could not restart as administrator: {0} - {1}"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:621
+msgid "restarted with administrator rights"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:626
+msgid "Closing {0}..."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:630
+msgid "Could not close, not started: {0} ({1})"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:631
+msgid "{0}: could not be closed"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:632
+msgid " (runs as administrator; it is a Store app, so the helper cannot close it)"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:633
+msgid ", not started"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:636
+#: Arayuz/AnaForm.cs:669
+msgid "Starting {0}..."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:637
+msgid "restarted"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:654
+msgid "All selected apps are protected; start them yourself:\n"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:655
+msgid "No selected row has an app that is not running."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:658
+msgid "These apps will be started with the command line from the snapshot:\n"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:670
+#: Arayuz/AnaForm.cs:746
+msgid "started"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:686
+msgid "Sequential start will stop after the current app..."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:704
+msgid "All apps that are not running are protected; start them yourself:\n"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:705
+msgid "Every app in the snapshot is running."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:712
+msgid "{0} apps from the snapshot are not running and will be started in this order:\n"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:713
+msgid " (with administrator approval)"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:714
+msgid "\n\nBefore each app, TrayRevive waits for total CPU usage to fall below {0}%. "
+msgstr ""
+
+#: Arayuz/AnaForm.cs:715
+msgid "At least {0} and at most {1} seconds pass between two starts. "
+msgstr ""
+
+#: Arayuz/AnaForm.cs:716
+msgid "An app that starts by itself before its turn is skipped. You can stop at any time with \"Stop\"."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:724
+msgid "Stop"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:728
+msgid "Sequential start began: {0} apps, threshold {1}%, {2}-{3} s"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:741
+msgid "Sequential start: {0} started by itself, skipped"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:742
+msgid "{0}: started by itself, skipped"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:745
+msgid "{0} Starting {1}..."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:754
+msgid "Sequential start stopped; not started: "
+msgstr ""
+
+#: Arayuz/AnaForm.cs:755
+msgid "\nStopped. Not started:\n"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:767
+msgid "Sequential start finished: {0} apps started"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:786
+msgid "{0} Waiting for {1}: CPU {2:0}% (threshold {3}%), {4}/{5} s"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:790
+msgid "Sequential start: CPU did not fall below {1}% within {0} s (last reading {2:0}%); starting {3} anyway"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:816
+#: Arayuz/AnaForm.cs:830
+msgid "Starting {0} as administrator; Windows may ask for approval..."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:818
+#: Arayuz/AnaForm.cs:832
+msgid "{0} with administrator rights"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:825
+msgid "{0} needs administrator rights; it could not be started with normal rights (Windows error 740).\n\nStart it with administrator approval? If you choose Yes, it will also be started as administrator from now on. You can remove this from the right-click menu or from Settings > Apps run as administrator."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:829
+msgid "{0} added to the apps run as administrator (error 740)"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:837
+msgid "Could not start: {0} - {1}"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:838
+msgid "{0}: could not be started - {1}"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:849
+msgid "Started but closed itself: {0}"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:850
+msgid "{0}: started but closed within a few seconds"
+msgstr ""
+
+#: Arayuz/AnaForm.cs:860
+msgid "Waiting 20 seconds for the icons to come back..."
+msgstr ""
+
+#: Arayuz/AnaForm.cs:868
+msgid "Started but the icon did not appear: "
+msgstr ""
+
+#: Arayuz/AnaForm.cs:869
+msgid "\nIcon not back yet: "
+msgstr ""
+
+#: Arayuz/AnaForm.cs:870
+msgid "\nSome apps add their icon late; check again with Refresh in a minute."
+msgstr ""
+
+#: Arayuz/AnlikGoruntuForm.cs:25
+msgid "Save"
+msgstr ""
+
+#: Arayuz/AnlikGoruntuForm.cs:37
+msgid "Snapshot - choose what to keep"
+msgstr ""
+
+#: Arayuz/AnlikGoruntuForm.cs:49
+msgid "Checked icons are saved to the new snapshot; unchecked ones are removed from it. An app removed from the snapshot is not watched: its icon is not brought back when lost, and \"Start missing apps\" does not start it. If it shows up in the tray later, it appears in the list as a yellow (new) row."
+msgstr ""
+
+#: Arayuz/AnlikGoruntuForm.cs:56
+msgid "In the tray now ({0})"
+msgstr ""
+
+#: Arayuz/AnlikGoruntuForm.cs:57
+msgid "In the previous snapshot, not in the tray now ({0})"
+msgstr ""
+
+#: Arayuz/AnlikGoruntuForm.cs:66
+msgid "In the tray, not in the previous snapshot"
+msgstr ""
+
+#: Arayuz/AnlikGoruntuForm.cs:80
+msgid "Check all"
+msgstr ""
+
+#: Arayuz/AnlikGoruntuForm.cs:81
+msgid "Check none"
+msgstr ""
+
+#: Arayuz/AnlikGoruntuForm.cs:82
+msgid "Uncheck those not in the tray"
+msgstr ""
+
+#: Arayuz/AnlikGoruntuForm.cs:85
+#: Arayuz/AyarlarForm.cs:97
+msgid "Cancel"
+msgstr ""
+
+#: Arayuz/AnlikGoruntuForm.cs:219
+msgid "To save: {0}   To remove: {1}"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:30
+msgid "Also log freezes of the DisplayFusion and Windows taskbars on other displays"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:35
+msgid "When Explorer restarts, send the icon message to apps with a missing icon without asking"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:41
+msgid "TrayRevive - Settings"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:52
+msgid "These apps are never watched: they do not appear in the comparison list, they are not added to the snapshot, and no message is sent to them when Explorer restarts.\n\nAn app removed from this list is watched again if it is in the snapshot. If it is not (the snapshot was taken while it was ignored), it appears as a yellow row while in the tray; take a new snapshot to protect it."
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:54
+msgid "These apps are not closed and reopened, and not started when they are not running. If their icon is missing, only the icon message is sent."
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:57
+msgid "Start and Restart open these apps with administrator rights. TrayRevive itself keeps normal rights; for this task it opens an elevated copy of itself, and Windows asks for administrator approval (UAC) each time. An app that runs as administrator is restarted the same way even if it is not in this list, because a program with normal rights cannot close it.\n\nWhen a normal start fails with error 740, the program offers to add the app to this list. Not applied to Store apps."
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:73
+msgid "Taskbar polling interval (seconds)"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:74
+msgid "Polling interval while the taskbar is frozen (seconds)"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:75
+msgid "Minimum wait after Explorer restarts, before comparing (seconds)"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:76
+msgid "With no snapshot, wait after startup before the first snapshot (seconds)"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:77
+msgid "When restarting, wait after the close message before ending the app (seconds)"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:78
+msgid "Start missing apps: CPU usage must fall below this to move to the next app (%)"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:79
+msgid "Start missing apps: minimum wait between two apps (seconds)"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:80
+msgid "Start missing apps: maximum wait even if CPU usage stays high (seconds)"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:89
+#: Arayuz/AyarlarForm.cs:251
+msgid "Ignored"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:90
+#: Arayuz/AyarlarForm.cs:252
+msgid "Protected apps"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:91
+msgid "Administrator"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:92
+msgid "Timings"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:93
+msgid "Appearance"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:96
+msgid "OK"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:162
+msgid "light"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:162
+msgid "dark"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:166
+msgid "The tray icon color is chosen by the taskbar theme and changes when the Windows theme changes. Windows currently shows the taskbar in {0} mode and apps in {1} mode (Windows mode and app mode under Settings > Personalization > Colors). The window and title bar icon is always cyan."
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:170
+msgid "Taskbar in light mode"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:171
+msgid "Taskbar in dark mode"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:174
+msgid "Program theme"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:182
+msgid "Sets windows, the list, menus and the title bar together. With \"Follow Windows\" selected, windows follow the Windows app mode and the tray menu follows the taskbar mode, the same way Windows' own tray menus do. The tray menu switches to the new theme at once, windows when the program restarts."
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:189
+msgid "Language"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:197
+msgid "Menus, windows and the log use this language after the program restarts. \"Follow Windows\" uses the Windows display language if TrayRevive has a translation for it, otherwise English."
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:253
+msgid "Apps run as administrator"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:295
+msgid "Added to the {0} list: {1}"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:296
+msgid "Removed from the {0} list: {1}"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:308
+msgid "Process name, example: Magician"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:309
+msgid "Remove selected"
+msgstr ""
+
+#: Arayuz/AyarlarForm.cs:310
+msgid "Add"
+msgstr ""
+
+#: Arayuz/HakkindaForm.cs:33
+msgid "About TrayRevive"
+msgstr ""
+
+#: Arayuz/HakkindaForm.cs:86
+msgid "Version {0}"
+msgstr ""
+
+#: Arayuz/HakkindaForm.cs:86
+msgid " (build {0})"
+msgstr ""
+
+#: Arayuz/HakkindaForm.cs:87
+msgid "Brings back tray icons that disappeared, without restarting the app when possible."
+msgstr ""
+
+#: Arayuz/HakkindaForm.cs:88
+msgid "Copyright (c) 2026 Gürsu Bilişim. Distributed under the MIT license."
+msgstr ""
+
+#: Arayuz/HakkindaForm.cs:89
+msgid "GitHub repository"
+msgstr ""
+
+#: Arayuz/HakkindaForm.cs:90
+msgid "Releases and downloads"
+msgstr ""
+
+#: Arayuz/HakkindaForm.cs:91
+msgid "Report a problem"
+msgstr ""
+
+#: Arayuz/HakkindaForm.cs:98
+msgid "Copy version info"
+msgstr ""
+
+#: Arayuz/HakkindaForm.cs:105
+msgid "Close"
+msgstr ""
+
+#: Arayuz/PencereYerleri.cs:82
+#: Arayuz/PencereYerleri.cs:169
+msgid "Could not save window position: "
+msgstr ""
+
+#: Arayuz/Tema.cs:32
+msgid "Follow Windows"
+msgstr ""
+
+#: Arayuz/Tema.cs:33
+msgid "Light"
+msgstr ""
+
+#: Arayuz/Tema.cs:34
+msgid "Dark"
+msgstr ""
+
+#: Arayuz/TepsiUygulamasi.cs:43
+msgid "Open window"
+msgstr ""
+
+#: Arayuz/TepsiUygulamasi.cs:45
+msgid "Check now"
+msgstr ""
+
+#: Arayuz/TepsiUygulamasi.cs:46
+msgid "Settings..."
+msgstr ""
+
+#: Arayuz/TepsiUygulamasi.cs:53
+msgid "Start with Windows"
+msgstr ""
+
+#: Arayuz/TepsiUygulamasi.cs:57
+msgid "Create diagnostics file"
+msgstr ""
+
+#: Arayuz/TepsiUygulamasi.cs:59
+msgid "Exit"
+msgstr ""
+
+#: Arayuz/TepsiUygulamasi.cs:77
+msgid "{0} apps have a missing icon"
+msgstr ""
+
+#: Arayuz/TepsiUygulamasi.cs:98
+msgid "Explorer restarted, {0} icons did not come back"
+msgstr ""
+
+#: Arayuz/TepsiUygulamasi.cs:99
+msgid ". Click for details."
+msgstr ""
+
+#: Arayuz/TepsiUygulamasi.cs:101
+msgid "Explorer restarted"
+msgstr ""
+
+#: Arayuz/TepsiUygulamasi.cs:102
+msgid "{0} icons came back without restarting the apps. {1}."
+msgstr ""
+
+#: Arayuz/TepsiUygulamasi.cs:112
+msgid "No snapshot; the first snapshot will be taken in {0} seconds"
+msgstr ""
+
+#: Arayuz/TepsiUygulamasi.cs:131
+msgid "Could not read the tray; the taskbar may not be responding."
+msgstr ""
+
+#: Arayuz/TepsiUygulamasi.cs:161
+msgid "Removed from the snapshot: "
+msgstr ""
+
+#: Arayuz/TepsiUygulamasi.cs:167
+msgid "Snapshot taken: {0} icons ({1})"
+msgstr ""
+
+#: Arayuz/TepsiUygulamasi.cs:168
+msgid "Snapshot taken"
+msgstr ""
+
+#: Arayuz/TepsiUygulamasi.cs:168
+msgid "{0} icons saved."
+msgstr ""
+
+#: Arayuz/TepsiUygulamasi.cs:217
+msgid "Log created"
+msgstr ""
+
+#: Arayuz/TepsiUygulamasi.cs:231
+msgid "Restarting the program to apply the new settings"
+msgstr ""
+
+#: Arayuz/TepsiUygulamasi.cs:239
+msgid "Could not restart the program: "
+msgstr ""
+
+#: Arayuz/TepsiUygulamasi.cs:247
+msgid "Program closed"
+msgstr ""
+
+#: Arayuz/UygulamaSimgesi.cs:21
+msgid "Cyan"
+msgstr ""
+
+#: Arayuz/UygulamaSimgesi.cs:22
+msgid "Blue"
+msgstr ""
+
+#: Arayuz/UygulamaSimgesi.cs:23
+msgid "Amber"
+msgstr ""
+
+#: Arayuz/UygulamaSimgesi.cs:24
+msgid "Dark gray (for a light taskbar)"
+msgstr ""
+
+#: Arayuz/UygulamaSimgesi.cs:25
+msgid "Light gray (for a dark taskbar)"
+msgstr ""
+
+#: Cekirdek/Depo.cs:34
+msgid "Could not read {0}: {1}"
+msgstr ""
+
+#: Cekirdek/Gecis.cs:53
+msgid "The files in this folder were copied by TrayRevive on {0:yyyy-MM-dd HH:mm} to{1}{2}{3}TrayRevive now uses that folder; you can delete this one.{4}"
+msgstr ""
+
+#: Cekirdek/Gecis.cs:55
+msgid "Tepsi Koruyucu data copied: {0} files, {1} -> {2}. The old folder was left in place."
+msgstr ""
+
+#: Cekirdek/Gecis.cs:57
+msgid "Could not copy Tepsi Koruyucu data: "
+msgstr ""
+
+#: Cekirdek/Gecis.cs:86
+msgid "The Tepsi Koruyucu startup entry was disabled in Task Manager; it was removed and no new one was added"
+msgstr ""
+
+#: Cekirdek/Gecis.cs:90
+msgid "Startup entry moved from Tepsi Koruyucu to {0}: {1}"
+msgstr ""
+
+#: Cekirdek/Gecis.cs:92
+msgid "Could not move the startup entry: "
+msgstr ""
+
+#: Cekirdek/Okuyucular.cs:40
+msgid "Windows 10 toolbar"
+msgstr ""
+
+#: Cekirdek/Okuyucular.cs:69
+msgid "visible area not found; "
+msgstr ""
+
+#: Cekirdek/Okuyucular.cs:70
+msgid "overflow area not found; "
+msgstr ""
+
+#: Cekirdek/Okuyucular.cs:82
+msgid ": could not open Explorer; "
+msgstr ""
+
+#: Cekirdek/Okuyucular.cs:84
+msgid ": could not allocate memory; "
+msgstr ""
+
+#: Cekirdek/Okuyucular.cs:87
+msgid ": no response; "
+msgstr ""
+
+#: Cekirdek/Okuyucular.cs:143
+msgid "Windows 11 registry + probing (experimental)"
+msgstr ""
+
+#: Cekirdek/Okuyucular.cs:179
+msgid "taskbar not responding; "
+msgstr ""
+
+#: Cekirdek/Okuyucular.cs:184
+msgid "NotifyIconSettings empty or missing; "
+msgstr ""
+
+#: Cekirdek/Surecler.cs:192
+msgid "PowerShell did not finish in 30 seconds"
+msgstr ""
+
+#: Cekirdek/Surecler.cs:193
+msgid "Invoke-CommandInDesktopPackage exit code "
+msgstr ""
+
+#: Cekirdek/Surecler.cs:198
+msgid "program file not found: "
+msgstr ""
+
+#: Cekirdek/Surecler.cs:211
+msgid "the app needs administrator rights (Windows error 740)"
+msgstr ""
+
+#: Cekirdek/Tani.cs:18
+msgid "TrayRevive diagnostics file, {0:yyyy-MM-dd HH:mm:ss}"
+msgstr ""
+
+#: Cekirdek/Tani.cs:19
+msgid "Windows: {0}, build {1}"
+msgstr ""
+
+#: Cekirdek/Tani.cs:21
+msgid "Taskbar: {0}, process {1}, responding: {2}"
+msgstr ""
+
+#: Cekirdek/Tani.cs:22
+msgid "Selected reader: {0}"
+msgstr ""
+
+#: Cekirdek/Tani.cs:25
+msgid "=== Toolbar reader (Windows 10) ==="
+msgstr ""
+
+#: Cekirdek/Tani.cs:27
+#: Cekirdek/Tani.cs:61
+msgid "{0} icons. Warning: {1}"
+msgstr ""
+
+#: Cekirdek/Tani.cs:28
+msgid "Last column: Shell_NotifyIconGetRect result for the same (window, ID). If icons in the overflow area"
+msgstr ""
+
+#: Cekirdek/Tani.cs:29
+msgid "also show 'yes', the probing method of the Windows 11 reader sees hidden icons too."
+msgstr ""
+
+#: Cekirdek/Tani.cs:31
+msgid "  {0,-8} {1,-6} {2,-30} ID {3,-6} window {4:X8} class {5,-30} GetRect: {6}  {7}"
+msgstr ""
+
+#: Cekirdek/Tani.cs:31
+msgid "hidden"
+msgstr ""
+
+#: Cekirdek/Tani.cs:31
+#: Izleme/EkGorevCubuklari.cs:219
+msgid "yes"
+msgstr ""
+
+#: Cekirdek/Tani.cs:31
+#: Izleme/EkGorevCubuklari.cs:219
+msgid "no"
+msgstr ""
+
+#: Cekirdek/Tani.cs:34
+msgid "=== Taskbars and displays ==="
+msgstr ""
+
+#: Cekirdek/Tani.cs:41
+msgid "  key missing"
+msgstr ""
+
+#: Cekirdek/Tani.cs:51
+msgid "<{0} bytes>"
+msgstr ""
+
+#: Cekirdek/Tani.cs:59
+msgid "=== Registry reader (Windows 11, experimental) ==="
+msgstr ""
+
+#: Cekirdek/Tani.cs:63
+msgid "  {0,-30} ID {1,-6} window {2:X8}  {3}"
+msgstr ""
+
+#: Cekirdek/Yonetici.cs:69
+msgid "command line too long to pass to the helper"
+msgstr ""
+
+#: Cekirdek/Yonetici.cs:79
+msgid "could not open the administrator helper"
+msgstr ""
+
+#: Cekirdek/Yonetici.cs:85
+msgid "administrator approval was not given"
+msgstr ""
+
+#: Cekirdek/Yonetici.cs:87
+msgid "could not open the administrator helper: "
+msgstr ""
+
+#: Cekirdek/Yonetici.cs:93
+msgid "could not be closed even with administrator rights, not started"
+msgstr ""
+
+#: Cekirdek/Yonetici.cs:94
+msgid "could not be started with administrator rights (details in the log)"
+msgstr ""
+
+#: Cekirdek/Yonetici.cs:95
+msgid "the message reached no window"
+msgstr ""
+
+#: Cekirdek/Yonetici.cs:96
+msgid "the helper did not get administrator rights"
+msgstr ""
+
+#: Cekirdek/Yonetici.cs:97
+msgid "an invalid job was sent to the helper"
+msgstr ""
+
+#: Cekirdek/Yonetici.cs:98
+msgid "the administrator helper ended with an unexpected code: "
+msgstr ""
+
+#: Cekirdek/Yonetici.cs:108
+msgid "Administrator helper: no administrator rights, nothing done"
+msgstr ""
+
+#: Cekirdek/Yonetici.cs:117
+msgid "Administrator helper: "
+msgstr ""
+
+#: Cekirdek/Yonetici.cs:126
+msgid "Administrator helper: invalid job ({0}, {1})"
+msgstr ""
+
+#: Cekirdek/Yonetici.cs:126
+msgid "no job"
+msgstr ""
+
+#: Cekirdek/Yonetici.cs:136
+msgid "Administrator helper: TaskbarCreated -> {0}: {1} windows, {2} sent"
+msgstr ""
+
+#: Cekirdek/Yonetici.cs:145
+msgid "Administrator helper: could not close, not started: {0} ({1})"
+msgstr ""
+
+#: Cekirdek/Yonetici.cs:155
+msgid "Administrator helper: started: {0}"
+msgstr ""
+
+#: Cekirdek/Yonetici.cs:156
+msgid "Administrator helper: could not start: {0} - {1}"
+msgstr ""
+
+#: Izleme/EkGorevCubuklari.cs:57
+msgid "{0} taskbar ({1})"
+msgstr ""
+
+#: Izleme/EkGorevCubuklari.cs:68
+msgid "not searched yet"
+msgstr ""
+
+#: Izleme/EkGorevCubuklari.cs:77
+#: Izleme/EkGorevCubuklari.cs:83
+msgid "display unknown"
+msgstr ""
+
+#: Izleme/EkGorevCubuklari.cs:78
+#: Izleme/EkGorevCubuklari.cs:83
+msgid " (primary)"
+msgstr ""
+
+#: Izleme/EkGorevCubuklari.cs:106
+msgid "FREEZE STARTED: {0} did not respond in 5 seconds"
+msgstr ""
+
+#: Izleme/EkGorevCubuklari.cs:111
+msgid "FREEZE ENDED: {0}, lasted about {1} s"
+msgstr ""
+
+#: Izleme/EkGorevCubuklari.cs:117
+msgid "A frozen extra taskbar closed (thread {0}); freeze record closed"
+msgstr ""
+
+#: Izleme/EkGorevCubuklari.cs:154
+msgid "DisplayFusion is running but no taskbar was found"
+msgstr ""
+
+#: Izleme/EkGorevCubuklari.cs:155
+msgid "DisplayFusion is not running"
+msgstr ""
+
+#: Izleme/EkGorevCubuklari.cs:156
+msgid "; Windows secondary: "
+msgstr ""
+
+#: Izleme/EkGorevCubuklari.cs:160
+msgid "Extra taskbars: "
+msgstr ""
+
+#: Izleme/EkGorevCubuklari.cs:164
+msgid "    {0} visible DisplayFusion windows checked; displays: "
+msgstr ""
+
+#: Izleme/EkGorevCubuklari.cs:167
+msgid "    class {0}, position {1}"
+msgstr ""
+
+#: Izleme/EkGorevCubuklari.cs:175
+msgid "Watching extra taskbar: {0}, class {1}"
+msgstr ""
+
+#: Izleme/EkGorevCubuklari.cs:177
+msgid "Extra taskbar gone: {0}"
+msgstr ""
+
+#: Izleme/EkGorevCubuklari.cs:198
+msgid "could not be read"
+msgstr ""
+
+#: Izleme/EkGorevCubuklari.cs:204
+msgid "Displays:"
+msgstr ""
+
+#: Izleme/EkGorevCubuklari.cs:207
+msgid "Windows main taskbar: {0}, display {1}, thread {2}"
+msgstr ""
+
+#: Izleme/EkGorevCubuklari.cs:210
+msgid "Windows secondary taskbar: {0}, visible {1}, thread {2}"
+msgstr ""
+
+#: Izleme/EkGorevCubuklari.cs:212
+msgid "No process whose name starts with {0} (in this session)."
+msgstr ""
+
+#: Izleme/EkGorevCubuklari.cs:215
+msgid "{0} process {1}, visible top-level windows:"
+msgstr ""
+
+#: Izleme/EkGorevCubuklari.cs:219
+msgid "  class {0,-40} position {1,-32} taskbar shape: {2}, thread {3}"
+msgstr ""
+
+#: Izleme/Izleyici.cs:41
+msgid "watching off"
+msgstr ""
+
+#: Izleme/Izleyici.cs:73
+msgid "TaskbarCreated message received"
+msgstr ""
+
+#: Izleme/Izleyici.cs:80
+msgid "Watching started. Reader: {0}"
+msgstr ""
+
+#: Izleme/Izleyici.cs:86
+msgid "Watching error: "
+msgstr ""
+
+#: Izleme/Izleyici.cs:103
+msgid "EXPLORER RESTARTED ({0})"
+msgstr ""
+
+#: Izleme/Izleyici.cs:104
+msgid "Explorer restarted; waiting for it to settle"
+msgstr ""
+
+#: Izleme/Izleyici.cs:140
+msgid "Extra taskbar check error: "
+msgstr ""
+
+#: Izleme/Izleyici.cs:150
+msgid "No taskbar window"
+msgstr ""
+
+#: Izleme/Izleyici.cs:150
+msgid "FREEZE STARTED: taskbar did not respond in 5 seconds"
+msgstr ""
+
+#: Izleme/Izleyici.cs:151
+msgid "Taskbar not responding"
+msgstr ""
+
+#: Izleme/Izleyici.cs:158
+msgid "FREEZE ENDED: lasted about {0} s"
+msgstr ""
+
+#: Izleme/Izleyici.cs:162
+msgid "taskbar process changed: {0} -> {1}"
+msgstr ""
+
+#: Izleme/Izleyici.cs:179
+msgid "Could not read the tray: "
+msgstr ""
+
+#: Izleme/Izleyici.cs:189
+msgid "Icon disappeared: "
+msgstr ""
+
+#: Izleme/Izleyici.cs:190
+msgid "Icon added: "
+msgstr ""
+
+#: Izleme/Izleyici.cs:196
+msgid "As of {0:HH:mm:ss}, {1} icons in the tray"
+msgstr ""
+
+#: Izleme/Izleyici.cs:204
+msgid "Running but icon missing: "
+msgstr ""
+
+#: Izleme/Izleyici.cs:225
+msgid "Explorer restarted; icon count not settled yet ({0} -> {1})"
+msgstr ""
+
+#: Izleme/Izleyici.cs:234
+msgid "Restart cause: {0}"
+msgstr ""
+
+#: Izleme/Izleyici.cs:241
+msgid "Explorer settled: {0} icons in the tray; {1} running with icon missing, {2} not running"
+msgstr ""
+
+#: Izleme/Izleyici.cs:242
+msgid "    Not running: "
+msgstr ""
+
+#: Izleme/Izleyici.cs:249
+msgid "    TaskbarCreated -> {0}: {1} windows, {2} sent"
+msgstr ""
+
+#: Izleme/Izleyici.cs:250
+msgid ", {0} refused for lack of rights"
+msgstr ""
+
+#: Izleme/Izleyici.cs:260
+msgid "After the message: {0} came back"
+msgstr ""
+
+#: Izleme/Izleyici.cs:262
+msgid ", {0} still missing"
+msgstr ""
+
+#: Izleme/Izleyici.cs:276
+msgid "Explorer restarted at {0:HH:mm:ss}: {1}"
+msgstr ""
+
+#: Izleme/KesintiNedeni.cs:45
+msgid "{0} Explorer crashed: {1}"
+msgstr ""
+
+#: Izleme/KesintiNedeni.cs:47
+msgid "{0} Explorer was closed because it stopped responding: {1}"
+msgstr ""
+
+#: Izleme/KesintiNedeni.cs:49
+msgid "{0} Restart Manager {1}: {2}"
+msgstr ""
+
+#: Izleme/KesintiNedeni.cs:51
+msgid "{0} Windows Installer {1}: {2}"
+msgstr ""
+
+#: Izleme/KesintiNedeni.cs:53
+msgid "{0} Winlogon {1}: {2}"
+msgstr ""
+
+#: Izleme/KesintiNedeni.cs:59
+msgid "could not read the event log: "
+msgstr ""
+
+#: Izleme/KesintiNedeni.cs:63
+msgid "Explorer crashed"
+msgstr ""
+
+#: Izleme/KesintiNedeni.cs:64
+msgid "Windows closed Explorer because it froze"
+msgstr ""
+
+#: Izleme/KesintiNedeni.cs:65
+msgid "an installer restarted Explorer through Restart Manager"
+msgstr ""
+
+#: Izleme/KesintiNedeni.cs:66
+msgid "the Windows shell stopped unexpectedly and was restarted"
+msgstr ""
+
+#: Izleme/KesintiNedeni.cs:67
+msgid "no cause recorded in the event log (it may have been restarted by hand)"
+msgstr ""
+
+#: Izleme/KesintiNedeni.cs:68
+msgid " ({0} Windows Installer entries)"
+msgstr ""
+
+#: Program.cs:33
+msgid "TrayRevive is already running. Double-click its tray icon to open the window."
+msgstr ""
+
+#: Program.cs:41
+msgid "Tepsi Koruyucu (the older version of this program under its previous name) is running. Both could try to restart the same apps.\n\nFirst close Tepsi Koruyucu with Exit in its tray menu, then open TrayRevive again. Your settings and snapshot are moved on first start."
+msgstr ""
+
+#: Program.cs:53
+#: Program.cs:54
+msgid "Unexpected error: "
+msgstr ""
+
+#: Program.cs:58
+msgid "Program started"
+msgstr ""
+
+#: Program.cs:58
+msgid " (in the background)"
+msgstr ""
+

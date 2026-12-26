@@ -38,7 +38,7 @@ namespace TrayRevive.Izleme
 
         public ITepsiOkuyucu Okuyucu { get; private set; }
         /// <summary>Bulunan ek görev çubuklarının (DisplayFusion, Windows ikincil) özeti.</summary>
-        public string EkGorevCubuguOzeti => ayarlar().EkGorevCubuklariniIzle ? ekCubuklar.Ozet : "izleme kapalı";
+        public string EkGorevCubuguOzeti => ayarlar().EkGorevCubuklariniIzle ? ekCubuklar.Ozet : Dil.M("watching off");
         /// <summary>DisplayFusion görev çubuğu bulunan ekranların kısa adları; izleme kapalıysa boş.</summary>
         public IReadOnlyList<string> DisplayFusionEkranlari =>
             ayarlar().EkGorevCubuklariniIzle ? ekCubuklar.DisplayFusionEkranlari : Array.Empty<string>();
@@ -70,20 +70,20 @@ namespace TrayRevive.Izleme
         /// <summary>Arayüz iş parçacığından çağrılmalı (TaskbarCreated dinleyicisi orada oluşturulur).</summary>
         public void Baslat()
         {
-            dinleyici = new TaskbarDinleyici(() => YenidenBaslamaAlgilandi("TaskbarCreated iletisi alındı"));
+            dinleyici = new TaskbarDinleyici(() => YenidenBaslamaAlgilandi(Dil.M("TaskbarCreated message received")));
             Task.Run(() => Dongu(iptal.Token));
         }
 
         async Task Dongu(CancellationToken t)
         {
             Okuyucu = await Task.Run(OkuyucuSecici.Sec, t);
-            Gunluk.Yaz($"İzleme başladı. Okuyucu: {Okuyucu.Ad}");
+            Gunluk.Yaz(Dil.M("Watching started. Reader: {0}", Okuyucu.Ad));
             explorerPid = Yerel.PencereSureci(Yerel.GorevCubugu());
             while (!t.IsCancellationRequested)
             {
                 try { await Tur(t); }
                 catch (OperationCanceledException) { break; }
-                catch (Exception e) { Gunluk.Yaz("İzleme hatası: " + e.Message); }
+                catch (Exception e) { Gunluk.Yaz(Dil.M("Watching error: ") + e.Message); }
 
                 var a = ayarlar();
                 bool donuk = donmaBaslangici != null || yenidenBaslama != null || (a.EkGorevCubuklariniIzle && ekCubuklar.DonukVar);
@@ -100,8 +100,8 @@ namespace TrayRevive.Izleme
                 yenidenBaslama = DateTime.Now;
                 yenidenBaslamaIsareti = isaret;
                 ekCubuklar.YenidenAra();
-                Gunluk.Yaz($"EXPLORER YENİDEN BAŞLADI ({isaret})");
-                Durum("Explorer yeniden başladı; sakinleşmesi bekleniyor");
+                Gunluk.Yaz(Dil.M("EXPLORER RESTARTED ({0})", isaret));
+                Durum(Dil.M("Explorer restarted; waiting for it to settle"));
             }
             Uyandir();
         }
@@ -137,7 +137,7 @@ namespace TrayRevive.Izleme
                 catch (Exception e)
                 {
                     // Aynı hata her turda günlüğü doldurmasın
-                    if (e.Message != sonEkCubukHatasi) Gunluk.Yaz("Ek görev çubuğu denetimi hatası: " + e.Message);
+                    if (e.Message != sonEkCubukHatasi) Gunluk.Yaz(Dil.M("Extra taskbar check error: ") + e.Message);
                     sonEkCubukHatasi = e.Message;
                 }
             }
@@ -147,19 +147,19 @@ namespace TrayRevive.Izleme
                 if (donmaBaslangici == null)
                 {
                     donmaBaslangici = DateTime.Now;
-                    Gunluk.Yaz(gorevCubugu == IntPtr.Zero ? "Görev çubuğu penceresi yok" : "DONMA BAŞLADI: görev çubuğu 5 saniyede yanıt vermedi");
-                    Durum("Görev çubuğu yanıt vermiyor");
+                    Gunluk.Yaz(gorevCubugu == IntPtr.Zero ? Dil.M("No taskbar window") : Dil.M("FREEZE STARTED: taskbar did not respond in 5 seconds"));
+                    Durum(Dil.M("Taskbar not responding"));
                 }
                 return;
             }
             if (donmaBaslangici != null)
             {
                 int sure = (int)(DateTime.Now - donmaBaslangici.Value).TotalSeconds;
-                Gunluk.Yaz($"DONMA BİTTİ: yaklaşık {sure} sn sürdü");
+                Gunluk.Yaz(Dil.M("FREEZE ENDED: lasted about {0} s", sure));
                 donmaBaslangici = null;
             }
             if (pid != 0 && explorerPid != 0 && pid != explorerPid)
-                YenidenBaslamaAlgilandi($"görev çubuğu süreci değişti: {explorerPid} -> {pid}");
+                YenidenBaslamaAlgilandi(Dil.M("taskbar process changed: {0} -> {1}", explorerPid, pid));
             if (pid != 0) explorerPid = pid;
 
             if (yenidenBaslama != null)
@@ -176,7 +176,7 @@ namespace TrayRevive.Izleme
 
             if (liste.Count == 0)
             {
-                Durum("Tepsi okunamadı: " + uyari);
+                Durum(Dil.M("Could not read the tray: ") + uyari);
                 return;
             }
 
@@ -186,14 +186,14 @@ namespace TrayRevive.Izleme
             {
                 var giden = sonAnahtarlar.Except(anahtarlar).ToList();
                 var gelen = anahtarlar.Except(sonAnahtarlar).ToList();
-                if (giden.Count > 0) Gunluk.Yaz("Simgesi kayboldu: " + string.Join(", ", giden));
-                if (gelen.Count > 0) Gunluk.Yaz("Simgesi eklendi: " + string.Join(", ", gelen));
+                if (giden.Count > 0) Gunluk.Yaz(Dil.M("Icon disappeared: ") + string.Join(", ", giden));
+                if (gelen.Count > 0) Gunluk.Yaz(Dil.M("Icon added: ") + string.Join(", ", gelen));
             }
             sonAnahtarlar = anahtarlar;
 
             var satirlar = Karsilastirici.Karsilastir(Goruntu, liste, a);
             Arayuzde(() => Karsilastirildi?.Invoke(satirlar));
-            Durum($"{DateTime.Now:HH:mm:ss} itibarıyla tepside {liste.Count} simge");
+            Durum(Dil.M("As of {0:HH:mm:ss}, {1} icons in the tray", DateTime.Now, liste.Count));
 
             // Explorer yeniden başlamadan eksilen simgeler: iki yoklama üst üste artış görülürse bildir
             var eksikler = satirlar.Where(s => s.Durum == SimgeDurumu.Eksik).Select(s => s.SurecAdi).ToList();
@@ -201,7 +201,7 @@ namespace TrayRevive.Izleme
             else ardisikEksikArtisi = 0;
             if (ardisikEksikArtisi >= 2)
             {
-                Gunluk.Yaz("Çalıştığı hâlde simgesi eksik: " + string.Join(", ", eksikler));
+                Gunluk.Yaz(Dil.M("Running but icon missing: ") + string.Join(", ", eksikler));
                 Arayuzde(() => YeniEksikler?.Invoke(eksikler));
                 sonEksikSayisi = eksikler.Count;
                 ardisikEksikArtisi = 0;
@@ -222,7 +222,7 @@ namespace TrayRevive.Izleme
             var l2 = await OkuAsync();
             if ((l1.Count != l2.Count || l2.Count == 0) && gecen < 120)
             {
-                Durum($"Explorer yeniden başladı; simge sayısı henüz oturmadı ({l1.Count} -> {l2.Count})");
+                Durum(Dil.M("Explorer restarted; icon count not settled yet ({0} -> {1})", l1.Count, l2.Count));
                 return;
             }
             yenidenBaslama = null;
@@ -231,24 +231,23 @@ namespace TrayRevive.Izleme
             var rapor = new YenidenBaslamaRaporu { Zaman = an };
             var neden = await Task.Run(() => KesintiNedeni.Bul(an), t);
             rapor.Neden = neden.Ozet;
-            Gunluk.Yaz($"Yeniden başlama nedeni: {neden.Ozet}");
+            Gunluk.Yaz(Dil.M("Restart cause: {0}", neden.Ozet));
             foreach (string s in neden.Ayrintilar) Gunluk.Yaz("    " + s);
 
             var satirlar = Karsilastirici.Karsilastir(Goruntu, l2, a);
             var eksikler = satirlar.Where(s => s.Durum == SimgeDurumu.Eksik && s.Kayit != null).ToList();
             rapor.IlkEksikler = eksikler.Select(s => s.SurecAdi).ToList();
             rapor.Calismayanlar = satirlar.Where(s => s.Durum == SimgeDurumu.Calismiyor).Select(s => s.SurecAdi).ToList();
-            Gunluk.Yaz($"Explorer sakinleşti: tepside {l2.Count} simge; çalıştığı hâlde eksik {eksikler.Count}, " +
-                       $"çalışmayan {rapor.Calismayanlar.Count}");
-            if (rapor.Calismayanlar.Count > 0) Gunluk.Yaz("    Çalışmayanlar: " + string.Join(", ", rapor.Calismayanlar));
+            Gunluk.Yaz(Dil.M("Explorer settled: {0} icons in the tray; {1} running with icon missing, {2} not running", l2.Count, eksikler.Count, rapor.Calismayanlar.Count));
+            if (rapor.Calismayanlar.Count > 0) Gunluk.Yaz(Dil.M("    Not running: ") + string.Join(", ", rapor.Calismayanlar));
 
             if (eksikler.Count > 0 && a.OtomatikIleti)
             {
                 foreach (var e in eksikler)
                 {
                     var r = await Task.Run(() => Surecler.IletiGonder(e.Kayit), t);
-                    Gunluk.Yaz($"    TaskbarCreated -> {e.SurecAdi}: {r.Pencere} pencere, {r.Gonderilen} gönderildi" +
-                               (r.Reddedilen > 0 ? $", {r.Reddedilen} yetki nedeniyle reddedildi" : ""));
+                    Gunluk.Yaz(Dil.M("    TaskbarCreated -> {0}: {1} windows, {2} sent", e.SurecAdi, r.Pencere, r.Gonderilen) +
+                               (r.Reddedilen > 0 ? Dil.M(", {0} refused for lack of rights", r.Reddedilen) : ""));
                     if (r.Gonderilen == 0 && r.Reddedilen > 0) rapor.YetkiReddi.Add(e.SurecAdi);
                 }
                 await Task.Delay(10000, t);
@@ -258,9 +257,9 @@ namespace TrayRevive.Izleme
                                                StringComparer.OrdinalIgnoreCase);
                 rapor.IletiyleGelenler = rapor.IlkEksikler.Where(x => !hala.Contains(x)).ToList();
                 rapor.HalaEksikler = rapor.IlkEksikler.Where(x => hala.Contains(x)).ToList();
-                Gunluk.Yaz($"İleti sonrası: geri gelen {rapor.IletiyleGelenler.Count}" +
+                Gunluk.Yaz(Dil.M("After the message: {0} came back", rapor.IletiyleGelenler.Count) +
                            (rapor.IletiyleGelenler.Count > 0 ? " (" + string.Join(", ", rapor.IletiyleGelenler) + ")" : "") +
-                           $", hâlâ eksik {rapor.HalaEksikler.Count}" +
+                           Dil.M(", {0} still missing", rapor.HalaEksikler.Count) +
                            (rapor.HalaEksikler.Count > 0 ? " (" + string.Join(", ", rapor.HalaEksikler) + ")" : ""));
             }
             else
@@ -274,7 +273,7 @@ namespace TrayRevive.Izleme
                 Karsilastirildi?.Invoke(satirlar);
                 YenidenBaslamaIslendi?.Invoke(rapor);
             });
-            Durum($"Explorer {an:HH:mm:ss}'de yeniden başladı: {rapor.Neden}");
+            Durum(Dil.M("Explorer restarted at {0:HH:mm:ss}: {1}", an, rapor.Neden));
         }
 
         public void Dispose()

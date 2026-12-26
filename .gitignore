@@ -17,3 +17,6 @@ yayin/
 
 # Simge üretme betiği
 __pycache__/
+
+# Ham ekran görüntüleri (kişisel bilgi içerebilir); yayımlananlar docs/images içinde
+Görüntüler/

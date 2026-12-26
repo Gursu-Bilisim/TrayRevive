@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 - 2026-12-26
+
+- English and Turkish interface and log. The language follows Windows or is chosen in Settings > Appearance; TrayRevive offers to restart after a change. The texts in the code are now English, and translations are gettext `.po` files in `Diller/`, built into the executable.
+- The column widths of the main list are remembered between starts and follow the scaling of the display the window is on.
+- Fixed: in a narrow window, long texts pushed the vertical scroll bar and the Save and Cancel buttons out of view.
+- Fixed: group headings in the snapshot selection screen were unreadable in dark mode.
+- Fixed: the right-click menu of the list opened with very small text the first time it was used on a display whose scaling differs from the primary display.
+
 ## 0.5.0 - 2026-12-26
 
 - Renamed from Tepsi Koruyucu to TrayRevive: executable, data folder (`%LOCALAPPDATA%\TrayRevive`), startup entry and single-instance lock. On first run the settings, snapshot and log are copied from the old folder, which is left in place, and the startup entry is moved to the new name. TrayRevive refuses to start while Tepsi Koruyucu is running.

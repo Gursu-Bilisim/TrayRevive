@@ -207,6 +207,7 @@ Windows ile başlatmak için tepsi menüsündeki "Windows ile başlat" seçeneğ
 - `Izleme/`: arka plan izleyicisi, Explorer yeniden başlama nedeni, diğer görev çubukları.
 - `Arayuz/`: tepsi uygulaması, ana pencere, ayarlar penceresi, anlık görüntü ara ekranı, simge yükleme, tema.
 - `Simge/`: program simgesi, renk takımları ve onları üreten betik.
+- `Diller/`: çeviriler (`tr.po`), şablon (`TrayRevive.pot`) ve şablonu üreten betik.
 
 ## Simge ve tema
 
@@ -249,3 +250,25 @@ pencereleri, listeyi, menüleri ve başlık çubuğunu birlikte belirler.
 - Yüksek karşıtlık kipinde sistemin renkleri ve çizicisi kullanılır.
 
 Simgeleri yeniden üretmek için: `pip install cairocffi`, sonra `python Simge\simge_uret.py`.
+
+## Dil
+
+Koddaki bütün arayüz ve günlük metinleri İngilizcedir ve `Dil.M("...")` ile yazılır
+(`Cekirdek\Dil.cs`). İngilizce metin gettext'teki `msgid`'dir; diğer diller `Diller\<kod>.po`
+dosyalarından gelir ve exe'ye `Dil.<kod>.po` adıyla gömülür (csproj'da `Diller\*.po`). Değer
+içeren metinler `string.Format` biçimindedir: `Dil.M("{0} icons saved.", sayi)`; çeviri aynı
+`{0}` yer tutucularını farklı sırayla kullanabilir.
+
+- Dil ayarı `Ayarlar.Dil`: `otomatik` (Windows'un görüntü dili, çevirisi yoksa İngilizce), `en`
+  ya da bir `.po` dosyasının kodu. Seçenekler Ayarlar > Görünüm'de; listeye exe'ye gömülü her
+  `.po` dosyası kendiliğinden girer.
+- Dil yalnızca program açılırken seçilir (`Program.Main` en başta `Dil.Ayarla`). Pencereler,
+  menüler ve bazı sabit listeler (tema ve renk takımı adları) açılışta bir kez kurulduğu için
+  dil değişince program kendini yeniden başlatmayı önerir, tema değişikliğiyle aynı yoldan.
+- `fuzzy` işaretli ve çoğul biçimli kayıtlar okunmaz; boş çeviri İngilizce görünür.
+- Ayarlardaki kodlar (`otomatik`, `acik`, `koyu`, renk takımı kodları) ve anlık görüntüdeki alan
+  değerleri (`görünür`, `taşma`, `tepsi`) dil değişse de aynı kalır; yalnızca gösterilirken
+  çevrilir.
+- `Diller\sablon_uret.py`, koddaki `Dil.M("...")` metinlerinden `TrayRevive.pot` şablonunu üretir
+  ve her `.po` dosyası için eksik ve artık metinleri listeler. Yeni metinleri bir `.po` dosyasına
+  gettext'in `msgmerge` aracı ekler.

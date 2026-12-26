@@ -12,6 +12,10 @@ namespace TrayRevive
         [STAThread]
         static int Main(string[] args)
         {
+            // Dil her şeyden önce: yardımcı kopyanın ve ilk iletilerin metinleri de seçilen dilde olsun
+            var ayar = Depo.AyarlariOku();
+            Dil.Ayarla(ayar.Dil);
+
             // Yönetici yetkisiyle açılan yardımcı kopya: tek işi yapıp çıkar, tek kopya kilidine takılmamalı
             if (args.Length > 0 && string.Equals(args[0], Yonetici.ANAHTAR, StringComparison.OrdinalIgnoreCase))
                 return Yonetici.YardimciOlarakCalis(args);
@@ -26,7 +30,7 @@ namespace TrayRevive
             }
             if (!ilk)
             {
-                MessageBox.Show("TrayRevive zaten çalışıyor. Tepsideki simgesine çift tıklayarak pencereyi açabilirsiniz.",
+                MessageBox.Show(Dil.M("TrayRevive is already running. Double-click its tray icon to open the window."),
                                 "TrayRevive", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return 0;
             }
@@ -34,9 +38,7 @@ namespace TrayRevive
             // 0.5.0'dan önceki ad: Tepsi Koruyucu. İkisi birlikte çalışırsa aynı uygulamaları birlikte yeniden başlatabilir.
             if (Gecis.EskiSurumCalisiyor())
             {
-                MessageBox.Show("Tepsi Koruyucu (bu programın eski adıyla sürümü) çalışıyor. İkisi birlikte aynı uygulamaları " +
-                                "yeniden başlatmaya kalkabilir.\n\nÖnce Tepsi Koruyucu'yu tepsi menüsünden Çıkış ile kapatın, " +
-                                "sonra TrayRevive'ı yeniden açın. Ayarlarınız ve anlık görüntünüz ilk açılışta taşınır.",
+                MessageBox.Show(Dil.M("Tepsi Koruyucu (the older version of this program under its previous name) is running. Both could try to restart the same apps.\n\nFirst close Tepsi Koruyucu with Exit in its tray menu, then open TrayRevive again. Your settings and snapshot are moved on first start."),
                                 "TrayRevive", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return 0;
             }
@@ -47,13 +49,13 @@ namespace TrayRevive
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             // İlk pencereden önce: açık ya da koyu kip yalnızca burada ayarlanabilir
-            Tema.PencereleriAyarla(Depo.AyarlariOku().Tema);
-            Application.ThreadException += (s, e) => Gunluk.Yaz("Beklenmeyen hata: " + e.Exception);
-            AppDomain.CurrentDomain.UnhandledException += (s, e) => Gunluk.Yaz("Beklenmeyen hata: " + e.ExceptionObject);
+            Tema.PencereleriAyarla(ayar.Tema);
+            Application.ThreadException += (s, e) => Gunluk.Yaz(Dil.M("Unexpected error: ") + e.Exception);
+            AppDomain.CurrentDomain.UnhandledException += (s, e) => Gunluk.Yaz(Dil.M("Unexpected error: ") + e.ExceptionObject);
 
             // /arka: Windows açılışında pencere göstermeden tepside başla
             bool arka = args.Any(a => string.Equals(a, "/arka", StringComparison.OrdinalIgnoreCase));
-            Gunluk.Yaz("Program başladı" + (arka ? " (arka planda)" : ""));
+            Gunluk.Yaz(Dil.M("Program started") + (arka ? Dil.M(" (in the background)") : ""));
             Application.Run(new TepsiUygulamasi(!arka));
             return 0;
         }

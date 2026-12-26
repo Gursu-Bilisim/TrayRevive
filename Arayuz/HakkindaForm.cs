@@ -30,7 +30,7 @@ namespace TrayRevive.Arayuz
 
         public HakkindaForm()
         {
-            Text = "TrayRevive hakkında";
+            Text = Dil.M("About TrayRevive");
             AutoScaleMode = AutoScaleMode.Dpi;
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
@@ -83,26 +83,26 @@ namespace TrayRevive.Arayuz
             ana.Controls.Add(resim);
 
             ana.Controls.Add(Etiket("TrayRevive", new Font(Font.FontFamily, Font.Size * 1.6f, FontStyle.Bold), 0));
-            ana.Controls.Add(Etiket($"Sürüm {surum}" + (derleme != null ? $" (derleme {derleme})" : ""), Font, 6));
-            ana.Controls.Add(Etiket("Tepsiden kaybolan simgeleri, mümkünse uygulamayı yeniden başlatmadan geri getirir.", Font, 10));
-            ana.Controls.Add(Etiket("Copyright (c) 2026 Gürsu Bilişim. MIT lisansıyla dağıtılır.", Font, 10));
-            ana.Controls.Add(Baglanti("GitHub deposu", DEPO));
-            ana.Controls.Add(Baglanti("Sürümler ve indirmeler", DEPO + "/releases"));
-            ana.Controls.Add(Baglanti("Sorun bildir", DEPO + "/issues"));
+            ana.Controls.Add(Etiket(Dil.M("Version {0}", surum) + (derleme != null ? Dil.M(" (build {0})", derleme) : ""), Font, 6));
+            ana.Controls.Add(Etiket(Dil.M("Brings back tray icons that disappeared, without restarting the app when possible."), Font, 10));
+            ana.Controls.Add(Etiket(Dil.M("Copyright (c) 2026 Gürsu Bilişim. Distributed under the MIT license."), Font, 10));
+            ana.Controls.Add(Baglanti(Dil.M("GitHub repository"), DEPO));
+            ana.Controls.Add(Baglanti(Dil.M("Releases and downloads"), DEPO + "/releases"));
+            ana.Controls.Add(Baglanti(Dil.M("Report a problem"), DEPO + "/issues"));
             ana.Controls.Add(Baglanti("Gürsu Bilişim", ORGANIZASYON));
             var ortamEtiketi = Etiket(ortam, Font, 10);
             ortamEtiketi.ForeColor = SystemColors.GrayText;
             ortamEtiketi.Margin = new Padding(3, 12, 3, 10);
             ana.Controls.Add(ortamEtiketi);
 
-            var kopyala = new Button { Text = "Sürüm bilgisini kopyala", AutoSize = true, Padding = new Padding(6, 2, 6, 2), UseVisualStyleBackColor = true };
+            var kopyala = new Button { Text = Dil.M("Copy version info"), AutoSize = true, Padding = new Padding(6, 2, 6, 2), UseVisualStyleBackColor = true };
             kopyala.Click += (s, e) =>
             {
                 // Sorun bildirirken yapıştırmak için
                 try { Clipboard.SetText($"TrayRevive {surum}" + (derleme != null ? $" ({derleme})" : "") + Environment.NewLine + ortam); }
                 catch { }
             };
-            var kapat = new Button { Text = "Kapat", DialogResult = DialogResult.OK, AutoSize = true, MinimumSize = new Size(90, 0), UseVisualStyleBackColor = true };
+            var kapat = new Button { Text = Dil.M("Close"), DialogResult = DialogResult.OK, AutoSize = true, MinimumSize = new Size(90, 0), UseVisualStyleBackColor = true };
             var alt = new FlowLayoutPanel { AutoSize = true, FlowDirection = FlowDirection.RightToLeft, Dock = DockStyle.Fill };
             alt.Controls.Add(kapat);
             alt.Controls.Add(kopyala);

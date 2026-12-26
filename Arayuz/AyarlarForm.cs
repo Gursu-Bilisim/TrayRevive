@@ -22,22 +22,23 @@ namespace TrayRevive.Arayuz
         readonly NumericUpDown yoklama, donmaYoklama, sakinlik, ilkGoruntu, kapanma, siraliEsik, siraliEnAz, siraliEnCok;
         readonly ComboBox acikTakim = TakimKutusu(), koyuTakim = TakimKutusu();
         readonly ComboBox tema = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 260, Anchor = AnchorStyles.Left };
+        readonly ComboBox dil = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 260, Anchor = AnchorStyles.Left };
         readonly PictureBox acikOnizleme = new PictureBox { SizeMode = PictureBoxSizeMode.AutoSize, Margin = new Padding(12, 3, 3, 3) };
         readonly PictureBox koyuOnizleme = new PictureBox { SizeMode = PictureBoxSizeMode.AutoSize, Margin = new Padding(12, 3, 3, 3) };
         readonly CheckBox ekCubuklar = new CheckBox
         {
-            Text = "DisplayFusion'ın ve Windows'un diğer ekranlardaki görev çubuklarının donmasını da günlüğe yaz",
+            Text = Dil.M("Also log freezes of the DisplayFusion and Windows taskbars on other displays"),
             AutoSize = true, Margin = new Padding(3, 6, 3, 3)
         };
         readonly CheckBox otomatikIleti = new CheckBox
         {
-            Text = "Explorer yeniden başlayınca simgesi eksik uygulamalara sormadan simge iletisi gönder",
+            Text = Dil.M("When Explorer restarts, send the icon message to apps with a missing icon without asking"),
             AutoSize = true, Margin = new Padding(3, 12, 3, 3)
         };
 
         public AyarlarForm(Ayarlar a, int sekme)
         {
-            Text = "TrayRevive - Ayarlar";
+            Text = Dil.M("TrayRevive - Settings");
             AutoScaleMode = AutoScaleMode.Dpi;
             MinimumSize = new Size(480, 380);
             PencereYerleri.Bagla(this, "Ayarlar", new Size(780, 600));
@@ -48,22 +49,12 @@ namespace TrayRevive.Arayuz
             Tema.BaslikCubugu(this);
 
             yokSayilanlar = new ListePaneli(a.YokSayilanlar,
-                "Bu uygulamalar hiç izlenmez: karşılaştırma listesinde görünmez, anlık görüntüye alınmaz, " +
-                "Explorer yeniden başlayınca onlara ileti gönderilmez.\n\n" +
-                "Listeden çıkarılan uygulama anlık görüntüde kayıtlıysa yeniden izlenir. Kayıtlı değilse " +
-                "(yok sayılırken görüntü alındıysa) tepsideyken sarı satır olarak görünür; korunması için " +
-                "yeni anlık görüntü alın.");
+                Dil.M("These apps are never watched: they do not appear in the comparison list, they are not added to the snapshot, and no message is sent to them when Explorer restarts.\n\nAn app removed from this list is watched again if it is in the snapshot. If it is not (the snapshot was taken while it was ignored), it appears as a yellow row while in the tray; take a new snapshot to protect it."));
             korumalilar = new ListePaneli(a.Korumalilar,
-                "Bu uygulamalar kapatılıp açılmaz, çalışmıyorlarsa başlatılmaz. Simgeleri eksikse yalnızca " +
-                "simge iletisi gönderilir.");
+                Dil.M("These apps are not closed and reopened, and not started when they are not running. If their icon is missing, only the icon message is sent."));
 
             yoneticiIle = new ListePaneli(a.YoneticiIleBaslatilanlar ?? new List<string>(),
-                "Bu uygulamalar Başlat ve Yeniden başlat ile yönetici yetkisinde açılır. TrayRevive normal " +
-                "yetkide kalır; bu iş için kendisinin yönetici yetkili bir kopyasını açar, Windows her seferinde " +
-                "yönetici izni (UAC) ister. Yönetici yetkisiyle çalışan bir uygulama bu listede olmasa da yeniden " +
-                "başlatılırken aynı yol kullanılır, çünkü normal yetkili program onu kapatamaz.\n\n" +
-                "Normal yetkiyle başlatma 740 hatası verdiğinde program uygulamayı bu listeye eklemeyi önerir. " +
-                "Mağaza uygulamalarına uygulanmaz.");
+                Dil.M("Start and Restart open these apps with administrator rights. TrayRevive itself keeps normal rights; for this task it opens an elevated copy of itself, and Windows asks for administrator approval (UAC) each time. An app that runs as administrator is restarted the same way even if it is not in this list, because a program with normal rights cannot close it.\n\nWhen a normal start fails with error 740, the program offers to add the app to this list. Not applied to Store apps."));
 
             yoklama = Sayi(a.YoklamaAraligiSn, 5, 3600);
             donmaYoklama = Sayi(a.DonmaYoklamaAraligiSn, 1, 600);
@@ -79,14 +70,14 @@ namespace TrayRevive.Arayuz
             var sureler = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, Padding = new Padding(8), AutoScroll = true };
             sureler.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             sureler.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-            Satir(sureler, "Görev çubuğu yoklama aralığı (saniye)", yoklama);
-            Satir(sureler, "Görev çubuğu donmuşken yoklama aralığı (saniye)", donmaYoklama);
-            Satir(sureler, "Explorer yeniden başlayınca karşılaştırmadan önce en az bekleme (saniye)", sakinlik);
-            Satir(sureler, "Görüntü yoksa, bilgisayar açıldıktan sonra ilk görüntü için bekleme (saniye)", ilkGoruntu);
-            Satir(sureler, "Yeniden başlatırken kapan iletisinden sonra zorla sonlandırmaya kadar bekleme (saniye)", kapanma);
-            Satir(sureler, "Çalışmayanları başlat: sıradakine geçmek için işlemci kullanımı şunun altına insin (%)", siraliEsik);
-            Satir(sureler, "Çalışmayanları başlat: iki uygulama arasında en az bekleme (saniye)", siraliEnAz);
-            Satir(sureler, "Çalışmayanları başlat: işlemci inmese de en çok bekleme (saniye)", siraliEnCok);
+            Satir(sureler, Dil.M("Taskbar polling interval (seconds)"), yoklama);
+            Satir(sureler, Dil.M("Polling interval while the taskbar is frozen (seconds)"), donmaYoklama);
+            Satir(sureler, Dil.M("Minimum wait after Explorer restarts, before comparing (seconds)"), sakinlik);
+            Satir(sureler, Dil.M("With no snapshot, wait after startup before the first snapshot (seconds)"), ilkGoruntu);
+            Satir(sureler, Dil.M("When restarting, wait after the close message before ending the app (seconds)"), kapanma);
+            Satir(sureler, Dil.M("Start missing apps: CPU usage must fall below this to move to the next app (%)"), siraliEsik);
+            Satir(sureler, Dil.M("Start missing apps: minimum wait between two apps (seconds)"), siraliEnAz);
+            Satir(sureler, Dil.M("Start missing apps: maximum wait even if CPU usage stays high (seconds)"), siraliEnCok);
             sureler.Controls.Add(otomatikIleti, 0, sureler.RowCount);
             sureler.SetColumnSpan(otomatikIleti, 2);
             sureler.RowCount++;
@@ -95,15 +86,15 @@ namespace TrayRevive.Arayuz
             sureler.RowCount++;
 
             var sekmeler = new TabControl { Dock = DockStyle.Fill };
-            sekmeler.TabPages.Add(Sayfa("Yok sayılanlar", yokSayilanlar));
-            sekmeler.TabPages.Add(Sayfa("Korumalılar", korumalilar));
-            sekmeler.TabPages.Add(Sayfa("Yönetici yetkisiyle", yoneticiIle));
-            sekmeler.TabPages.Add(Sayfa("Süreler", sureler));
-            sekmeler.TabPages.Add(Sayfa("Görünüm", GorunumSayfasi(a)));
+            sekmeler.TabPages.Add(Sayfa(Dil.M("Ignored"), yokSayilanlar));
+            sekmeler.TabPages.Add(Sayfa(Dil.M("Protected apps"), korumalilar));
+            sekmeler.TabPages.Add(Sayfa(Dil.M("Administrator"), yoneticiIle));
+            sekmeler.TabPages.Add(Sayfa(Dil.M("Timings"), sureler));
+            sekmeler.TabPages.Add(Sayfa(Dil.M("Appearance"), GorunumSayfasi(a)));
             sekmeler.SelectedIndex = Math.Clamp(sekme, 0, sekmeler.TabCount - 1);
 
-            var tamam = new Button { Text = "Tamam", DialogResult = DialogResult.OK, AutoSize = true, MinimumSize = new Size(80, 0) };
-            var iptal = new Button { Text = "İptal", DialogResult = DialogResult.Cancel, AutoSize = true, MinimumSize = new Size(80, 0) };
+            var tamam = new Button { Text = Dil.M("OK"), DialogResult = DialogResult.OK, AutoSize = true, MinimumSize = new Size(80, 0) };
+            var iptal = new Button { Text = Dil.M("Cancel"), DialogResult = DialogResult.Cancel, AutoSize = true, MinimumSize = new Size(80, 0) };
             var alt = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, FlowDirection = FlowDirection.RightToLeft };
             alt.Controls.Add(iptal);
             alt.Controls.Add(tamam);
@@ -111,6 +102,8 @@ namespace TrayRevive.Arayuz
             CancelButton = iptal;
 
             var ana = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, Padding = new Padding(8) };
+            // Sütun pencere genişliğinde kalsın; kural verilmezse uzun bir metin sütunu pencereden taşırır
+            ana.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             ana.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
             ana.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             ana.Controls.Add(sekmeler, 0, 0);
@@ -166,22 +159,19 @@ namespace TrayRevive.Arayuz
             t.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             t.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             t.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-            string Ad(bool acik) => acik ? "açık" : "koyu";
+            string Ad(bool acik) => acik ? Dil.M("light") : Dil.M("dark");
             var not = new Label
             {
                 AutoSize = true, Dock = DockStyle.Fill, Margin = new Padding(3, 3, 3, 12),
-                Text = "Tepsi simgesinin rengi görev çubuğunun temasına göre seçilir; Windows'ta tema değişince simge de " +
-                       $"değişir. Windows şu an görev çubuğunu {Ad(Tema.GorevCubuguAcik)}, uygulamaları {Ad(Tema.UygulamalarAcik)} " +
-                       "temada gösteriyor (Ayarlar > Kişiselleştirme > Renkler'deki Windows kipi ve uygulama kipi). " +
-                       "Pencerelerin ve başlık çubuğunun simgesi her zaman camgöbeğidir."
+                Text = Dil.M("The tray icon color is chosen by the taskbar theme and changes when the Windows theme changes. Windows currently shows the taskbar in {0} mode and apps in {1} mode (Windows mode and app mode under Settings > Personalization > Colors). The window and title bar icon is always cyan.", Ad(Tema.GorevCubuguAcik), Ad(Tema.UygulamalarAcik))
             };
             t.Controls.Add(not, 0, 0);
             t.SetColumnSpan(not, 3);
-            Satir(t, 1, "Görev çubuğu açık temadayken", acikTakim, acikOnizleme);
-            Satir(t, 2, "Görev çubuğu koyu temadayken", koyuTakim, koyuOnizleme);
+            Satir(t, 1, Dil.M("Taskbar in light mode"), acikTakim, acikOnizleme);
+            Satir(t, 2, Dil.M("Taskbar in dark mode"), koyuTakim, koyuOnizleme);
 
             t.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            t.Controls.Add(new Label { Text = "Program teması", AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(3, 24, 12, 3) }, 0, 3);
+            t.Controls.Add(new Label { Text = Dil.M("Program theme"), AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(3, 24, 12, 3) }, 0, 3);
             tema.Margin = new Padding(3, 21, 3, 3);
             t.Controls.Add(tema, 1, 3);
             foreach (var (kod, ad) in Tema.Secenekler) tema.Items.Add(new TakimOgesi(kod, ad));
@@ -189,15 +179,27 @@ namespace TrayRevive.Arayuz
             var temaNotu = new Label
             {
                 AutoSize = true, Dock = DockStyle.Fill, Margin = new Padding(3, 6, 3, 3), ForeColor = SystemColors.GrayText,
-                Text = "Pencereleri, listeyi, menüleri ve başlık çubuğunu birlikte belirler. \"Windows'u izle\" seçiliyken " +
-                       "pencereler Windows'un uygulama temasını, tepsi menüsü görev çubuğunun temasını izler; Windows'un " +
-                       "kendi tepsi menüleri de böyledir. Tepsi menüsü yeni temaya hemen geçer, pencereler program " +
-                       "yeniden başlayınca."
+                Text = Dil.M("Sets windows, the list, menus and the title bar together. With \"Follow Windows\" selected, windows follow the Windows app mode and the tray menu follows the taskbar mode, the same way Windows' own tray menus do. The tray menu switches to the new theme at once, windows when the program restarts.")
             };
             t.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             t.Controls.Add(temaNotu, 0, 4);
             t.SetColumnSpan(temaNotu, 3);
-            t.RowCount = 6;
+
+            t.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            t.Controls.Add(new Label { Text = Dil.M("Language"), AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(3, 24, 12, 3) }, 0, 5);
+            dil.Margin = new Padding(3, 21, 3, 3);
+            t.Controls.Add(dil, 1, 5);
+            foreach (var (kod, ad) in Dil.Secenekler()) dil.Items.Add(new TakimOgesi(kod, ad));
+            Sec(dil, a.Dil);
+            var dilNotu = new Label
+            {
+                AutoSize = true, Dock = DockStyle.Fill, Margin = new Padding(3, 6, 3, 3), ForeColor = SystemColors.GrayText,
+                Text = Dil.M("Menus, windows and the log use this language after the program restarts. \"Follow Windows\" uses the Windows display language if TrayRevive has a translation for it, otherwise English.")
+            };
+            t.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            t.Controls.Add(dilNotu, 0, 6);
+            t.SetColumnSpan(dilNotu, 3);
+            t.RowCount = 8;
 
             // Önizleme zeminleri Windows 10 ve 11'in görev çubuğu renklerine yakın
             acikTakim.SelectedIndexChanged += (s, e) => Degistir(acikOnizleme, Onizleme(Secilen(acikTakim), Color.FromArgb(238, 238, 238)));
@@ -246,9 +248,9 @@ namespace TrayRevive.Arayuz
         public List<string> Uygula(Ayarlar a)
         {
             var d = new List<string>();
-            a.YokSayilanlar = ListeFarki(d, "Yok sayılanlar", a.YokSayilanlar, yokSayilanlar.Ogeler);
-            a.Korumalilar = ListeFarki(d, "Korumalılar", a.Korumalilar, korumalilar.Ogeler);
-            a.YoneticiIleBaslatilanlar = ListeFarki(d, "Yönetici yetkisiyle başlatılanlar",
+            a.YokSayilanlar = ListeFarki(d, Dil.M("Ignored"), a.YokSayilanlar, yokSayilanlar.Ogeler);
+            a.Korumalilar = ListeFarki(d, Dil.M("Protected apps"), a.Korumalilar, korumalilar.Ogeler);
+            a.YoneticiIleBaslatilanlar = ListeFarki(d, Dil.M("Apps run as administrator"),
                                                     a.YoneticiIleBaslatilanlar ?? new List<string>(), yoneticiIle.Ogeler);
 
             int Sure(string ad, int eski, NumericUpDown n)
@@ -265,6 +267,8 @@ namespace TrayRevive.Arayuz
             a.SiraliBaslatmaCpuEsigi = Sure(nameof(a.SiraliBaslatmaCpuEsigi), a.SiraliBaslatmaCpuEsigi, siraliEsik);
             a.SiraliBaslatmaEnAzSn = Sure(nameof(a.SiraliBaslatmaEnAzSn), a.SiraliBaslatmaEnAzSn, siraliEnAz);
             a.SiraliBaslatmaEnCokSn = Sure(nameof(a.SiraliBaslatmaEnCokSn), a.SiraliBaslatmaEnCokSn, siraliEnCok);
+            string secilenDil = (dil.SelectedItem as TakimOgesi)?.Kod ?? "otomatik";
+            if (a.Dil != secilenDil) { d.Add($"{nameof(a.Dil)}: {a.Dil} -> {secilenDil}"); a.Dil = secilenDil; }
             string secilenTema = (tema.SelectedItem as TakimOgesi)?.Kod ?? "otomatik";
             if (a.Tema != secilenTema) { d.Add($"{nameof(a.Tema)}: {a.Tema} -> {secilenTema}"); a.Tema = secilenTema; }
             string acik = Secilen(acikTakim), koyu = Secilen(koyuTakim);
@@ -288,8 +292,8 @@ namespace TrayRevive.Arayuz
             var k = StringComparer.OrdinalIgnoreCase;
             var eklenen = yeni.Except(eski, k).ToList();
             var cikan = eski.Except(yeni, k).ToList();
-            if (eklenen.Count > 0) d.Add($"{ad} listesine eklendi: {string.Join(", ", eklenen)}");
-            if (cikan.Count > 0) d.Add($"{ad} listesinden çıkarıldı: {string.Join(", ", cikan)}");
+            if (eklenen.Count > 0) d.Add(Dil.M("Added to the {0} list: {1}", ad, string.Join(", ", eklenen)));
+            if (cikan.Count > 0) d.Add(Dil.M("Removed from the {0} list: {1}", ad, string.Join(", ", cikan)));
             return yeni.OrderBy(x => x, k).ToList();
         }
     }
@@ -301,9 +305,9 @@ namespace TrayRevive.Arayuz
         {
             Dock = DockStyle.Fill, SelectionMode = SelectionMode.MultiExtended, Sorted = true, IntegralHeight = false
         };
-        readonly TextBox ad = new TextBox { Dock = DockStyle.Fill, PlaceholderText = "Süreç adı, örnek: Magician" };
-        readonly Button cikar = new Button { Text = "Seçilenleri çıkar", AutoSize = true, Enabled = false };
-        readonly Button ekle = new Button { Text = "Ekle", AutoSize = true, Enabled = false };
+        readonly TextBox ad = new TextBox { Dock = DockStyle.Fill, PlaceholderText = Dil.M("Process name, example: Magician") };
+        readonly Button cikar = new Button { Text = Dil.M("Remove selected"), AutoSize = true, Enabled = false };
+        readonly Button ekle = new Button { Text = Dil.M("Add"), AutoSize = true, Enabled = false };
 
         public List<string> Ogeler => liste.Items.Cast<string>().ToList();
 

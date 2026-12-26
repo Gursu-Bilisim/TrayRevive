@@ -16,13 +16,13 @@ namespace TrayRevive.Arayuz
     /// </summary>
     public sealed class AnlikGoruntuForm : Form
     {
-        readonly ListView liste = new ListView
+        readonly ListView liste = new GrupluListe
         {
             Dock = DockStyle.Fill, View = View.Details, CheckBoxes = true, FullRowSelect = true,
             ShowItemToolTips = true, HideSelection = false
         };
         readonly Label ozet = new Label { AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(3, 9, 12, 3) };
-        readonly Button kaydet = new Button { Text = "Kaydet", DialogResult = DialogResult.OK, AutoSize = true, MinimumSize = new Size(90, 0) };
+        readonly Button kaydet = new Button { Text = Dil.M("Save"), DialogResult = DialogResult.OK, AutoSize = true, MinimumSize = new Size(90, 0) };
         bool dolduruluyor;
         readonly Siralayici siralayici = new Siralayici();
 
@@ -34,7 +34,7 @@ namespace TrayRevive.Arayuz
         /// <param name="oncekiSurecler">Önceki görüntüdeki süreç adları; görüntü yoksa null.</param>
         public AnlikGoruntuForm(List<KayitliSimge> tepsidekiler, List<KayitliSimge> tepsideOlmayanlar, HashSet<string> oncekiSurecler)
         {
-            Text = "Anlık görüntü - kalacakları seçin";
+            Text = Dil.M("Snapshot - choose what to keep");
             AutoScaleMode = AutoScaleMode.Dpi;
             MinimumSize = new Size(560, 360);
             PencereYerleri.Bagla(this, "AnlikGoruntu", new Size(900, 600));
@@ -46,17 +46,15 @@ namespace TrayRevive.Arayuz
             var aciklama = new Label
             {
                 AutoSize = true, Dock = DockStyle.Fill, Margin = new Padding(3, 3, 3, 8),
-                Text = "İşaretli simgeler yeni anlık görüntüye kaydedilir, işareti kaldırılanlar görüntüden çıkarılır. " +
-                       "Görüntüden çıkan uygulama izlenmez, simgesi kaybolunca geri getirilmez ve çalışmıyorsa " +
-                       "\"Çalışmayanları başlat\" onu başlatmaz. İleride tepside görünürse listede sarı (yeni) satır olur."
+                Text = Dil.M("Checked icons are saved to the new snapshot; unchecked ones are removed from it. An app removed from the snapshot is not watched: its icon is not brought back when lost, and \"Start missing apps\" does not start it. If it shows up in the tray later, it appears in the list as a yellow (new) row.")
             };
 
-            liste.Columns.Add("Uygulama", 170);
-            liste.Columns.Add("Durum", 190);
-            liste.Columns.Add("İpucu", 220);
-            liste.Columns.Add("Yol", 300);
-            var gTepside = new ListViewGroup("tepside", $"Şu an tepside ({tepsidekiler.Count})");
-            var gDisarida = new ListViewGroup("disarida", $"Önceki görüntüde var, şu an tepside yok ({tepsideOlmayanlar.Count})");
+            liste.Columns.Add(Dil.M("App"), 170);
+            liste.Columns.Add(Dil.M("Status"), 190);
+            liste.Columns.Add(Dil.M("Tooltip"), 220);
+            liste.Columns.Add(Dil.M("Path"), 300);
+            var gTepside = new ListViewGroup("tepside", Dil.M("In the tray now ({0})", tepsidekiler.Count));
+            var gDisarida = new ListViewGroup("disarida", Dil.M("In the previous snapshot, not in the tray now ({0})", tepsideOlmayanlar.Count));
             liste.Groups.Add(gTepside);
             liste.Groups.Add(gDisarida);
 
@@ -65,12 +63,12 @@ namespace TrayRevive.Arayuz
             foreach (var k in tepsidekiler)
             {
                 bool yeni = oncekiSurecler != null && !oncekiSurecler.Contains(k.SurecAdi);
-                Ekle(k, gTepside, yeni ? "Tepside, önceki görüntüde yok" : "Tepside", yeni ? Tema.YeniZemin : (Color?)null);
+                Ekle(k, gTepside, yeni ? Dil.M("In the tray, not in the previous snapshot") : Dil.M("In the tray"), yeni ? Tema.YeniZemin : (Color?)null);
             }
             foreach (var k in tepsideOlmayanlar)
             {
                 bool calisiyor = Surecler.YoldakiSurecler(k.Yol).Count > 0;
-                Ekle(k, gDisarida, calisiyor ? "Çalışıyor, simgesi yok" : "Çalışmıyor",
+                Ekle(k, gDisarida, calisiyor ? Dil.M("Running, icon missing") : Dil.M("Not running"),
                      calisiyor ? Tema.EksikZemin : (Color?)null, gri: !calisiyor);
             }
             liste.EndUpdate();
@@ -79,12 +77,12 @@ namespace TrayRevive.Arayuz
             liste.ColumnClick += (s, e) => Sirala(e.Column);
 
             var dugmeler = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, WrapContents = true };
-            dugmeler.Controls.Add(Dugme("Tümünü işaretle", () => Isaretle(_ => true)));
-            dugmeler.Controls.Add(Dugme("Hiçbirini işaretleme", () => Isaretle(_ => false)));
-            dugmeler.Controls.Add(Dugme("Tepside olmayanları kaldır", () => Isaretle(o => o.Group != gDisarida)));
+            dugmeler.Controls.Add(Dugme(Dil.M("Check all"), () => Isaretle(_ => true)));
+            dugmeler.Controls.Add(Dugme(Dil.M("Check none"), () => Isaretle(_ => false)));
+            dugmeler.Controls.Add(Dugme(Dil.M("Uncheck those not in the tray"), () => Isaretle(o => o.Group != gDisarida)));
             dugmeler.Controls.Add(ozet);
 
-            var iptal = new Button { Text = "İptal", DialogResult = DialogResult.Cancel, AutoSize = true, MinimumSize = new Size(90, 0) };
+            var iptal = new Button { Text = Dil.M("Cancel"), DialogResult = DialogResult.Cancel, AutoSize = true, MinimumSize = new Size(90, 0) };
             var alt = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, FlowDirection = FlowDirection.RightToLeft };
             alt.Controls.Add(iptal);
             alt.Controls.Add(kaydet);
@@ -92,6 +90,8 @@ namespace TrayRevive.Arayuz
             CancelButton = iptal;
 
             var ana = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 4, Padding = new Padding(8) };
+            // Sütun pencere genişliğinde kalsın; kural verilmezse uzun bir metin sütunu pencereden taşırır
+            ana.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             ana.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             ana.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
             ana.RowStyles.Add(new RowStyle(SizeType.AutoSize));
@@ -216,7 +216,7 @@ namespace TrayRevive.Arayuz
         void OzetiYaz()
         {
             int secili = liste.CheckedItems.Count;
-            ozet.Text = $"Kaydedilecek: {secili}   Çıkarılacak: {liste.Items.Count - secili}";
+            ozet.Text = Dil.M("To save: {0}   To remove: {1}", secili, liste.Items.Count - secili);
             kaydet.Enabled = secili > 0;
         }
 

@@ -180,8 +180,7 @@ namespace TrayRevive.Cekirdek
                     case BaslatmaTuru.PaketBileseni:
                         // Paket içindeki bileşen ancak paket kimliğiyle çalışır; Windows bunu PowerShell cmdlet'iyle sunuyor
                         string betik =
-                            $"Invoke-CommandInDesktopPackage -PackageFamilyName '{Kacir(k.PaketAileAdi)}' " +
-                            $"-AppId '{Kacir(k.PaketUygulamaKimligi)}' -Command '{Kacir(k.Yol)}'";
+                            $"Invoke-CommandInDesktopPackage -PackageFamilyName '{Kacir(k.PaketAileAdi)}' -AppId '{Kacir(k.PaketUygulamaKimligi)}' -Command '{Kacir(k.Yol)}'";
                         string param = ParametreleriAyir(k.Yol, k.KomutSatiri);
                         if (param.Length > 0) betik += $" -Args '{Kacir(param)}'";
                         string kodlu = Convert.ToBase64String(Encoding.Unicode.GetBytes(betik));
@@ -190,13 +189,13 @@ namespace TrayRevive.Cekirdek
                         { UseShellExecute = false, CreateNoWindow = true };
                         using (var ps = Process.Start(psi))
                         {
-                            if (!ps.WaitForExit(30000)) return "PowerShell 30 saniyede bitmedi";
-                            if (ps.ExitCode != 0) return "Invoke-CommandInDesktopPackage çıkış kodu " + ps.ExitCode;
+                            if (!ps.WaitForExit(30000)) return Dil.M("PowerShell did not finish in 30 seconds");
+                            if (ps.ExitCode != 0) return Dil.M("Invoke-CommandInDesktopPackage exit code ") + ps.ExitCode;
                         }
                         return null;
 
                     default:
-                        if (string.IsNullOrEmpty(k.Yol) || !File.Exists(k.Yol)) return "program dosyası bulunamadı: " + k.Yol;
+                        if (string.IsNullOrEmpty(k.Yol) || !File.Exists(k.Yol)) return Dil.M("program file not found: ") + k.Yol;
                         var bilgi = new ProcessStartInfo(k.Yol, ParametreleriAyir(k.Yol, k.KomutSatiri))
                         {
                             UseShellExecute = false,
@@ -209,7 +208,7 @@ namespace TrayRevive.Cekirdek
             catch (System.ComponentModel.Win32Exception e) when (e.NativeErrorCode == 740)
             {
                 yoneticiGerekli = true;
-                return "uygulama yönetici yetkisi istiyor (Windows hata 740)";
+                return Dil.M("the app needs administrator rights (Windows error 740)");
             }
             catch (Exception e) { return e.Message; }
         }

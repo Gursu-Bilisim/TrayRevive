@@ -18,11 +18,11 @@ namespace TrayRevive.Arayuz
         /// <summary>Renk takımlarının kodu ve görünen adı; kodlar Simge\Renkler içindeki dosya adlarıyla aynı.</summary>
         public static readonly (string Kod, string Ad)[] Takimlar =
         {
-            ("camgobegi", "Camgöbeği"),
-            ("mavi", "Mavi"),
-            ("kehribar", "Kehribar"),
-            ("koyugri", "Koyu gri (açık görev çubuğu için)"),
-            ("acikgri", "Açık gri (koyu görev çubuğu için)")
+            ("camgobegi", Dil.M("Cyan")),
+            ("mavi", Dil.M("Blue")),
+            ("kehribar", Dil.M("Amber")),
+            ("koyugri", Dil.M("Dark gray (for a light taskbar)")),
+            ("acikgri", Dil.M("Light gray (for a dark taskbar)"))
         };
 
         static readonly Dictionary<string, byte[]> veriler = new Dictionary<string, byte[]>();

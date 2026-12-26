@@ -54,7 +54,7 @@ namespace TrayRevive.Izleme
             public string Sinif;
             public string Ekran;
             public string KisaEkran;
-            public string Tanim => $"{Arac} görev çubuğu ({Ekran})";
+            public string Tanim => Dil.M("{0} taskbar ({1})", Arac, Ekran);
         }
 
         List<Cubuk> cubuklar = new List<Cubuk>();
@@ -65,7 +65,7 @@ namespace TrayRevive.Izleme
         public bool DonukVar => donmalar.Count > 0;
 
         /// <summary>Son aramanın tek satırlık özeti; ana pencerede gösterilir.</summary>
-        public string Ozet { get; private set; } = "henüz aranmadı";
+        public string Ozet { get; private set; } = Dil.M("not searched yet");
 
         /// <summary>DisplayFusion görev çubuğu bulunan ekranların kısa adları ("DISPLAY1"); ana pencerenin Ekran sütunu için.</summary>
         public IReadOnlyList<string> DisplayFusionEkranlari { get; private set; } = Array.Empty<string>();
@@ -74,13 +74,13 @@ namespace TrayRevive.Izleme
         /// <summary>Ekranın adı ve çözünürlüğü: "DISPLAY2 1920x1080", birincil ekransa sonuna "(birincil)".</summary>
         public static string EkranAdi(Screen e)
         {
-            if (e == null) return "ekran belirsiz";
-            return $"{AygitAdi(e)} {e.Bounds.Width}x{e.Bounds.Height}" + (e.Primary ? " (birincil)" : "");
+            if (e == null) return Dil.M("display unknown");
+            return $"{AygitAdi(e)} {e.Bounds.Width}x{e.Bounds.Height}" + (e.Primary ? Dil.M(" (primary)") : "");
         }
 
         /// <summary>Çözünürlüksüz kısa ad: "DISPLAY2 (birincil)", "DISPLAY1".</summary>
         public static string KisaEkranAdi(Screen e) =>
-            e == null ? "ekran belirsiz" : AygitAdi(e) + (e.Primary ? " (birincil)" : "");
+            e == null ? Dil.M("display unknown") : AygitAdi(e) + (e.Primary ? Dil.M(" (primary)") : "");
 
         static string AygitAdi(Screen e) => e.DeviceName.TrimStart('\\', '.');   // "\\.\DISPLAY2" -> "DISPLAY2"
 
@@ -103,18 +103,18 @@ namespace TrayRevive.Izleme
                 if (!yanit && !donmalar.ContainsKey(grup.Key))
                 {
                     donmalar[grup.Key] = DateTime.Now;
-                    Gunluk.Yaz($"DONMA BAŞLADI: {adlar} 5 saniyede yanıt vermedi");
+                    Gunluk.Yaz(Dil.M("FREEZE STARTED: {0} did not respond in 5 seconds", adlar));
                 }
                 else if (yanit && donmalar.TryGetValue(grup.Key, out var basladi))
                 {
                     donmalar.Remove(grup.Key);
-                    Gunluk.Yaz($"DONMA BİTTİ: {adlar}, yaklaşık {(int)(DateTime.Now - basladi).TotalSeconds} sn sürdü");
+                    Gunluk.Yaz(Dil.M("FREEZE ENDED: {0}, lasted about {1} s", adlar, (int)(DateTime.Now - basladi).TotalSeconds));
                 }
             }
             // Kapanan pencerelerin donma kaydı kalmasın
             foreach (uint t in donmalar.Keys.Where(t => cubuklar.All(c => c.IsParcacigi != t)).ToList())
             {
-                Gunluk.Yaz($"Donan ek görev çubuğu kapandı (iş parçacığı {t}), donma kaydı kapatıldı");
+                Gunluk.Yaz(Dil.M("A frozen extra taskbar closed (thread {0}); freeze record closed", t));
                 donmalar.Remove(t);
             }
         }
@@ -151,20 +151,20 @@ namespace TrayRevive.Izleme
             var win = yeni.Where(c => c.Arac == "Windows").ToList();
             DisplayFusionEkranlari = df.Select(c => c.KisaEkran).Distinct().OrderBy(x => x, StringComparer.OrdinalIgnoreCase).ToList();
             Ozet = (df.Count > 0 ? "DisplayFusion: " + string.Join(", ", df.Select(c => c.Ekran))
-                    : pidler.Count > 0 ? "DisplayFusion çalışıyor ama görev çubuğu bulunamadı"
-                    : "DisplayFusion çalışmıyor") +
-                   (win.Count > 0 ? "; Windows ikincil: " + string.Join(", ", win.Select(c => c.Ekran)) : "");
+                    : pidler.Count > 0 ? Dil.M("DisplayFusion is running but no taskbar was found")
+                    : Dil.M("DisplayFusion is not running")) +
+                   (win.Count > 0 ? Dil.M("; Windows secondary: ") + string.Join(", ", win.Select(c => c.Ekran)) : "");
             if (Ozet != sonGunlukOzeti)
             {
                 sonGunlukOzeti = Ozet;
-                Gunluk.Yaz("Ek görev çubukları: " + Ozet);
+                Gunluk.Yaz(Dil.M("Extra taskbars: ") + Ozet);
                 if (pidler.Count > 0 && df.Count == 0)
                 {
                     // Neden bulunamadığı görülsün: konum ölçütüne uymayan pencereler
-                    Gunluk.Yaz($"    DisplayFusion'ın {adaylar.Count} görünür penceresi incelendi; ekranlar: " +
+                    Gunluk.Yaz(Dil.M("    {0} visible DisplayFusion windows checked; displays: ", adaylar.Count) +
                                string.Join(", ", ekranlar.Select(e => $"{EkranAdi(e)} {Konum(e.Bounds)}")));
                     foreach (var w in adaylar.Take(15))
-                        Gunluk.Yaz($"    sınıf {Yerel.PencereSinifi(w)}, konum {PencereKonumu(w)}");
+                        Gunluk.Yaz(Dil.M("    class {0}, position {1}", Yerel.PencereSinifi(w), PencereKonumu(w)));
                 }
             }
 
@@ -172,9 +172,9 @@ namespace TrayRevive.Izleme
             var eski = new HashSet<IntPtr>(cubuklar.Select(c => c.Pencere));
             var simdi = new HashSet<IntPtr>(yeni.Select(c => c.Pencere));
             foreach (var c in yeni.Where(c => !eski.Contains(c.Pencere)))
-                Gunluk.Yaz($"Ek görev çubuğu izleniyor: {c.Tanim}, sınıf {c.Sinif}");
+                Gunluk.Yaz(Dil.M("Watching extra taskbar: {0}, class {1}", c.Tanim, c.Sinif));
             foreach (var c in cubuklar.Where(c => !simdi.Contains(c.Pencere)))
-                Gunluk.Yaz($"Ek görev çubuğu artık yok: {c.Tanim}");
+                Gunluk.Yaz(Dil.M("Extra taskbar gone: {0}", c.Tanim));
             cubuklar = yeni;
         }
 
@@ -195,32 +195,28 @@ namespace TrayRevive.Izleme
 
         static string Konum(Rectangle r) => $"({r.Left},{r.Top})-({r.Right},{r.Bottom})";
 
-        static string PencereKonumu(IntPtr h) => Yerel.GetWindowRect(h, out var r) ? Konum(Dikdortgen(r)) : "okunamadı";
+        static string PencereKonumu(IntPtr h) => Yerel.GetWindowRect(h, out var r) ? Konum(Dikdortgen(r)) : Dil.M("could not be read");
 
         /// <summary>Tanı dosyası için: ekranlar, Windows görev çubukları ve DisplayFusion'ın bütün görünür pencereleri.</summary>
         public static void TaniYaz(System.Text.StringBuilder sb)
         {
             var ekranlar = Screen.AllScreens;
-            sb.AppendLine("Ekranlar:");
+            sb.AppendLine(Dil.M("Displays:"));
             foreach (var e in ekranlar) sb.AppendLine($"  {EkranAdi(e)} {Konum(e.Bounds)}");
             IntPtr ana = Yerel.GorevCubugu();
-            sb.AppendLine($"Windows ana görev çubuğu: {PencereKonumu(ana)}, ekran {EkranAdi(Screen.FromHandle(ana))}, " +
-                          $"iş parçacığı {Yerel.PencereIsParcacigi(ana)}");
+            sb.AppendLine(Dil.M("Windows main taskbar: {0}, display {1}, thread {2}", PencereKonumu(ana), EkranAdi(Screen.FromHandle(ana)), Yerel.PencereIsParcacigi(ana)));
             IntPtr h = IntPtr.Zero;
             while ((h = Yerel.FindWindowEx(IntPtr.Zero, h, "Shell_SecondaryTrayWnd", null)) != IntPtr.Zero)
-                sb.AppendLine($"Windows ikincil görev çubuğu: {PencereKonumu(h)}, görünür {Yerel.IsWindowVisible(h)}, " +
-                              $"iş parçacığı {Yerel.PencereIsParcacigi(h)}");
+                sb.AppendLine(Dil.M("Windows secondary taskbar: {0}, visible {1}, thread {2}", PencereKonumu(h), Yerel.IsWindowVisible(h), Yerel.PencereIsParcacigi(h)));
             var surecler = AracSurecleri();
-            if (surecler.Count == 0) sb.AppendLine("Adı " + string.Join(", ", Araclar) + " ile başlayan süreç yok (bu oturumda).");
+            if (surecler.Count == 0) sb.AppendLine(Dil.M("No process whose name starts with {0} (in this session).", string.Join(", ", Araclar)));
             foreach (var (ad, pid) in surecler)
             {
-                sb.AppendLine($"{ad} süreci {pid}, görünür üst düzey pencereleri:");
+                sb.AppendLine(Dil.M("{0} process {1}, visible top-level windows:", ad, pid));
                 Yerel.EnumWindows((w, _) =>
                 {
                     if (Yerel.PencereSureci(w) == pid && Yerel.IsWindowVisible(w))
-                        sb.AppendLine($"  sınıf {Yerel.PencereSinifi(w),-40} konum {PencereKonumu(w),-32} " +
-                                      $"görev çubuğu biçimi: {(GorevCubuguBicimi(w, ekranlar) ? "evet" : "hayır")}, " +
-                                      $"iş parçacığı {Yerel.PencereIsParcacigi(w)}");
+                        sb.AppendLine(Dil.M("  class {0,-40} position {1,-32} taskbar shape: {2}, thread {3}", Yerel.PencereSinifi(w), PencereKonumu(w), (GorevCubuguBicimi(w, ekranlar) ? Dil.M("yes") : Dil.M("no")), Yerel.PencereIsParcacigi(w)));
                     return true;
                 }, IntPtr.Zero);
             }

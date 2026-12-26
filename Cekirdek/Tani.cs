@@ -15,31 +15,30 @@ namespace TrayRevive.Cekirdek
         public static string Olustur()
         {
             var sb = new StringBuilder();
-            sb.AppendLine($"TrayRevive tanı dosyası, {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
-            sb.AppendLine($"Windows: {Environment.OSVersion.VersionString}, derleme {Environment.OSVersion.Version.Build}");
+            sb.AppendLine(Dil.M("TrayRevive diagnostics file, {0:yyyy-MM-dd HH:mm:ss}", DateTime.Now));
+            sb.AppendLine(Dil.M("Windows: {0}, build {1}", Environment.OSVersion.VersionString, Environment.OSVersion.Version.Build));
             IntPtr gc = Yerel.GorevCubugu();
-            sb.AppendLine($"Görev çubuğu: {gc}, süreç {Yerel.PencereSureci(gc)}, yanıt veriyor: {Yerel.YanitVeriyor(gc, 3000)}");
-            sb.AppendLine($"Seçilen okuyucu: {OkuyucuSecici.Sec().Ad}");
+            sb.AppendLine(Dil.M("Taskbar: {0}, process {1}, responding: {2}", gc, Yerel.PencereSureci(gc), Yerel.YanitVeriyor(gc, 3000)));
+            sb.AppendLine(Dil.M("Selected reader: {0}", OkuyucuSecici.Sec().Ad));
             sb.AppendLine();
 
-            sb.AppendLine("=== Araç çubuğu okuyucusu (Windows 10) ===");
+            sb.AppendLine(Dil.M("=== Toolbar reader (Windows 10) ==="));
             var w10 = new AracCubuguOkuyucu().Oku(out string u1);
-            sb.AppendLine($"{w10.Count} simge. Uyarı: {u1}");
-            sb.AppendLine("Son sütun: aynı (pencere, kimlik) için Shell_NotifyIconGetRect sonucu. Taşma alanındaki");
-            sb.AppendLine("simgelerde de 'evet' çıkıyorsa Windows 11 okuyucusunun yoklama yöntemi gizli simgeleri de görür.");
+            sb.AppendLine(Dil.M("{0} icons. Warning: {1}", w10.Count, u1));
+            sb.AppendLine(Dil.M("Last column: Shell_NotifyIconGetRect result for the same (window, ID). If icons in the overflow area"));
+            sb.AppendLine(Dil.M("also show 'yes', the probing method of the Windows 11 reader sees hidden icons too."));
             foreach (var s in w10)
-                sb.AppendLine($"  {s.Alan,-8} {(s.Gizli ? "gizli" : ""),-6} {s.SurecAdi,-30} kimlik {s.Kimlik,-6} pencere {s.Pencere.ToInt64():X8} " +
-                              $"sınıf {Yerel.PencereSinifi(s.Pencere),-30} GetRect: {(Yerel.SimgeKayitli(s.Pencere, s.Kimlik) ? "evet" : "hayır")}  {s.Ipucu}");
+                sb.AppendLine(Dil.M("  {0,-8} {1,-6} {2,-30} ID {3,-6} window {4:X8} class {5,-30} GetRect: {6}  {7}", s.Alan, (s.Gizli ? Dil.M("hidden") : ""), s.SurecAdi, s.Kimlik, s.Pencere.ToInt64(), Yerel.PencereSinifi(s.Pencere), (Yerel.SimgeKayitli(s.Pencere, s.Kimlik) ? Dil.M("yes") : Dil.M("no")), s.Ipucu));
             sb.AppendLine();
 
-            sb.AppendLine("=== Görev çubukları ve ekranlar ===");
+            sb.AppendLine(Dil.M("=== Taskbars and displays ==="));
             Izleme.EkGorevCubuklari.TaniYaz(sb);
             sb.AppendLine();
 
             sb.AppendLine(@"=== HKCU\Control Panel\NotifyIconSettings ===");
             using (var k = Registry.CurrentUser.OpenSubKey(@"Control Panel\NotifyIconSettings"))
             {
-                if (k == null) sb.AppendLine("  anahtar yok");
+                if (k == null) sb.AppendLine(Dil.M("  key missing"));
                 else
                     foreach (string ad in k.GetSubKeyNames().Take(300))
                     {
@@ -49,7 +48,7 @@ namespace TrayRevive.Cekirdek
                         foreach (string d in a.GetValueNames())
                         {
                             object v = a.GetValue(d);
-                            string g = v is byte[] b ? $"<{b.Length} bayt>" : v?.ToString();
+                            string g = v is byte[] b ? Dil.M("<{0} bytes>", b.Length) : v?.ToString();
                             sb.Append($" {d}={g};");
                         }
                         sb.AppendLine();
@@ -57,11 +56,11 @@ namespace TrayRevive.Cekirdek
             }
             sb.AppendLine();
 
-            sb.AppendLine("=== Kayıt defteri okuyucusu (Windows 11, deneysel) ===");
+            sb.AppendLine(Dil.M("=== Registry reader (Windows 11, experimental) ==="));
             var w11 = new KayitDefteriOkuyucu().Oku(out string u2);
-            sb.AppendLine($"{w11.Count} simge. Uyarı: {u2}");
+            sb.AppendLine(Dil.M("{0} icons. Warning: {1}", w11.Count, u2));
             foreach (var s in w11)
-                sb.AppendLine($"  {s.SurecAdi,-30} kimlik {s.Kimlik,-6} pencere {s.Pencere.ToInt64():X8}  {s.Ipucu}");
+                sb.AppendLine(Dil.M("  {0,-30} ID {1,-6} window {2:X8}  {3}", s.SurecAdi, s.Kimlik, s.Pencere.ToInt64(), s.Ipucu));
 
             Directory.CreateDirectory(Depo.Klasor);
             string yol = Path.Combine(Depo.Klasor, $"tani_{DateTime.Now:yyyyMMdd_HHmmss}.txt");

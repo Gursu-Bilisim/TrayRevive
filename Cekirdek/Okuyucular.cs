@@ -37,7 +37,7 @@ namespace TrayRevive.Cekirdek
     /// </summary>
     public sealed class AracCubuguOkuyucu : ITepsiOkuyucu
     {
-        public string Ad => "Windows 10 araç çubuğu";
+        public string Ad => Dil.M("Windows 10 toolbar");
 
         const uint TB_GETBUTTON = 0x0417, TB_BUTTONCOUNT = 0x0418, TB_GETBUTTONTEXTW = 0x044B;
         const uint ZAMAN_ASIMI_MS = 2000;
@@ -66,8 +66,8 @@ namespace TrayRevive.Cekirdek
             IntPtr pager = Alt(Alt(Yerel.GorevCubugu(), "TrayNotifyWnd"), "SysPager");
             IntPtr gorunur = Alt(pager, "ToolbarWindow32");
             IntPtr tasma = Alt(Yerel.FindWindow("NotifyIconOverflowWindow", null), "ToolbarWindow32");
-            if (gorunur == IntPtr.Zero) sb.Append("görünür alan bulunamadı; ");
-            if (tasma == IntPtr.Zero) sb.Append("taşma alanı bulunamadı; ");
+            if (gorunur == IntPtr.Zero) sb.Append(Dil.M("visible area not found; "));
+            if (tasma == IntPtr.Zero) sb.Append(Dil.M("overflow area not found; "));
             AracCubugu(gorunur, "görünür", liste, sb);
             AracCubugu(tasma, "taşma", liste, sb);
             uyari = sb.ToString();
@@ -79,12 +79,12 @@ namespace TrayRevive.Cekirdek
             if (tb == IntPtr.Zero) return;
             uint pid = Yerel.PencereSureci(tb);
             IntPtr hs = Yerel.OpenProcess(Yerel.PROCESS_VM_OPERATION | Yerel.PROCESS_VM_READ, false, pid);
-            if (hs == IntPtr.Zero) { uyari.Append(alan + ": Explorer açılamadı; "); return; }
+            if (hs == IntPtr.Zero) { uyari.Append(alan + Dil.M(": could not open Explorer; ")); return; }
             IntPtr uzak = Yerel.VirtualAllocEx(hs, IntPtr.Zero, (UIntPtr)TAMPON, 0x3000, 0x04);
-            if (uzak == IntPtr.Zero) { uyari.Append(alan + ": bellek ayrılamadı; "); Yerel.CloseHandle(hs); return; }
+            if (uzak == IntPtr.Zero) { uyari.Append(alan + Dil.M(": could not allocate memory; ")); Yerel.CloseHandle(hs); return; }
             try
             {
-                if (!Gonder(tb, TB_BUTTONCOUNT, IntPtr.Zero, IntPtr.Zero, out long adet)) { uyari.Append(alan + ": yanıt yok; "); return; }
+                if (!Gonder(tb, TB_BUTTONCOUNT, IntPtr.Zero, IntPtr.Zero, out long adet)) { uyari.Append(alan + Dil.M(": no response; ")); return; }
                 IntPtr metinAdr = new IntPtr(uzak.ToInt64() + METIN_OFSET);
                 for (int i = 0; i < adet; i++)
                 {
@@ -140,7 +140,7 @@ namespace TrayRevive.Cekirdek
     /// </summary>
     public sealed class KayitDefteriOkuyucu : ITepsiOkuyucu
     {
-        public string Ad => "Windows 11 kayıt defteri + yoklama (deneysel)";
+        public string Ad => Dil.M("Windows 11 registry + probing (experimental)");
 
         const string ANAHTAR = @"Control Panel\NotifyIconSettings";
         const uint TAHMIN_UST_SINIR = 8;
@@ -176,12 +176,12 @@ namespace TrayRevive.Cekirdek
         {
             uyari = "";
             var liste = new List<TepsiSimgesi>();
-            if (!Yerel.YanitVeriyor(Yerel.GorevCubugu(), 3000)) { uyari = "görev çubuğu yanıt vermiyor; "; return liste; }
+            if (!Yerel.YanitVeriyor(Yerel.GorevCubugu(), 3000)) { uyari = Dil.M("taskbar not responding; "); return liste; }
 
             var kayitlar = KayitlariOku()
                 .GroupBy(x => x.Yol, StringComparer.OrdinalIgnoreCase)
                 .ToDictionary(g => g.Key, g => g.ToList(), StringComparer.OrdinalIgnoreCase);
-            if (kayitlar.Count == 0) { uyari = "NotifyIconSettings boş ya da yok; "; return liste; }
+            if (kayitlar.Count == 0) { uyari = Dil.M("NotifyIconSettings empty or missing; "); return liste; }
 
             int oturum = Process.GetCurrentProcess().SessionId;
             foreach (Process p in Process.GetProcesses())

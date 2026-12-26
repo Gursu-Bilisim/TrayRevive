@@ -31,7 +31,7 @@ namespace TrayRevive.Cekirdek
         static T Oku<T>(string yol) where T : class
         {
             try { return File.Exists(yol) ? JsonSerializer.Deserialize<T>(File.ReadAllText(yol, Encoding.UTF8), Secenekler) : null; }
-            catch (Exception e) { Gunluk.Yaz($"{Path.GetFileName(yol)} okunamadı: {e.Message}"); return null; }
+            catch (Exception e) { Gunluk.Yaz(Dil.M("Could not read {0}: {1}", Path.GetFileName(yol), e.Message)); return null; }
         }
 
         static void Yaz<T>(string yol, T veri)

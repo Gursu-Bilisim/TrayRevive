@@ -74,6 +74,9 @@ namespace TrayRevive.Cekirdek
         /// <summary>Pencerelerin son boyutu ve konumu; anahtar pencerenin adı (AnaPencere, Ayarlar, AnlikGoruntu).</summary>
         public Dictionary<string, PencereYeri> Pencereler { get; set; } = new Dictionary<string, PencereYeri>();
 
+        /// <summary>Ana penceredeki listenin sütun genişlikleri, 100% ölçekteki piksel olarak; anahtar sütunun adı.</summary>
+        public Dictionary<string, int> SutunGenislikleri { get; set; } = new Dictionary<string, int>();
+
         /// <summary>Kapatılıp açılmaması gereken uygulamalar (süreç adı, .exe olmadan).</summary>
         public List<string> Korumalilar { get; set; } = new List<string>();
 
@@ -99,6 +102,9 @@ namespace TrayRevive.Cekirdek
         /// izler), "acik" ya da "koyu". Pencerelere program yeniden başlayınca uygulanır.
         /// </summary>
         public string Tema { get; set; } = "otomatik";
+
+        /// <summary>Arayüz dili: "otomatik" (Windows'un dili), "en" ya da Diller klasöründeki bir .po dosyasının kodu.</summary>
+        public string Dil { get; set; } = "otomatik";
         /// <summary>Görev çubuğu açık temadayken tepsi simgesinin renk takımı (Simge\Renkler içindeki dosya adı).</summary>
         public string TepsiSimgesiAcikTema { get; set; } = "camgobegi";
         /// <summary>Görev çubuğu koyu temadayken tepsi simgesinin renk takımı.</summary>

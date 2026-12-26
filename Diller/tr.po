@@ -1,0 +1,1452 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: TrayRevive\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: Arayuz/AnaForm.cs:27
+msgid "Also show apps that are in the tray"
+msgstr "Tepside olanları da göster"
+
+#: Arayuz/AnaForm.cs:43
+msgid "Sends the TaskbarCreated message, which Explorer broadcasts when it restarts, to the app's windows without closing the app. An app that handles this message adds its icon back to the tray. Nothing changes for an app that ignores it; that app has to be restarted. A message cannot be sent with normal rights to an app running as administrator; TrayRevive then offers to send it with administrator approval."
+msgstr "Uygulamayı kapatmadan, Explorer'ın yeniden başlarken yayınladığı TaskbarCreated iletisini uygulamanın pencerelerine gönderir. Bu iletiyi işleyen uygulama simgesini tepsiye yeniden ekler. İletiyi işlemeyen uygulamada bir şey değişmez; o zaman yeniden başlatmak gerekir. Yönetici yetkisiyle çalışan uygulamaya normal yetkiyle ileti gönderilemez; o zaman yönetici izniyle göndermeyi önerir."
+
+#: Arayuz/AnaForm.cs:45
+msgid "Closes the app and opens it again with the command line from the snapshot. A close message is sent first; if the app does not close, it is ended. Not applied to protected apps. If the app runs as administrator or is marked for it, Windows asks for administrator approval."
+msgstr "Uygulamayı kapatıp anlık görüntüdeki komut satırıyla yeniden açar. Önce kapan iletisi gönderilir, kapanmazsa zorla sonlandırılır. Korumalı uygulamalara uygulanmaz. Uygulama yönetici yetkisiyle çalışıyorsa ya da öyle işaretliyse Windows yönetici izni ister."
+
+#: Arayuz/AnaForm.cs:47
+msgid "Starts an app that is not running, with the command line from the snapshot. Not applied to protected apps. If the app is marked to run as administrator, Windows asks for administrator approval."
+msgstr "Çalışmayan uygulamayı anlık görüntüdeki komut satırıyla başlatır. Korumalı uygulamalara uygulanmaz. Yönetici yetkisiyle başlatılacak olarak işaretliyse Windows yönetici izni ister."
+
+#: Arayuz/AnaForm.cs:49
+msgid "Starts every app from the snapshot that is not running (except protected ones), one at a time. Before each app it waits for total CPU usage to fall below the threshold; the threshold and timings are in Settings > Timings. While it runs, the button becomes Stop."
+msgstr "Anlık görüntüde olup çalışmayan bütün uygulamaları (korumalılar hariç) sırayla başlatır. Her uygulamadan önce toplam işlemci kullanımının eşiğin altına inmesini bekler; eşik ve süreler Ayarlar > Süreler'de. Sürerken düğme Durdur olur."
+
+#: Arayuz/AnaForm.cs:51
+msgid "Start and Restart open this app with administrator rights; Windows asks for administrator approval (UAC) each time. For apps that need administrator rights (a normal start fails with error 740). Not applied to Store apps."
+msgstr "Başlat ve Yeniden başlat bu uygulamayı yönetici yetkisiyle açar; Windows her seferinde yönetici izni (UAC) ister. Yönetici yetkisi isteyen uygulamalar için (normal yetkiyle başlatma 740 hatası verir). Mağaza uygulamalarına uygulanmaz."
+
+#: Arayuz/AnaForm.cs:66
+#: Arayuz/AnaForm.cs:154
+msgid "Refresh"
+msgstr "Yenile"
+
+#: Arayuz/AnaForm.cs:67
+#: Arayuz/AnaForm.cs:142
+#: Arayuz/TepsiUygulamasi.cs:44
+msgid "Take snapshot"
+msgstr "Anlık görüntü al"
+
+#: Arayuz/AnaForm.cs:68
+#: Arayuz/AnaForm.cs:151
+#: Arayuz/AnaForm.cs:208
+#: Arayuz/AnaForm.cs:269
+msgid "Send icon message"
+msgstr "Simge iletisi gönder"
+
+#: Arayuz/AnaForm.cs:70
+#: Arayuz/AnaForm.cs:156
+#: Arayuz/AnaForm.cs:161
+#: Arayuz/AnaForm.cs:744
+msgid "Start missing apps"
+msgstr "Çalışmayanları başlat"
+
+#: Arayuz/AnaForm.cs:77
+msgid "Right-click a row to restart or start an app."
+msgstr "Yeniden başlatma ve başlatma için satıra sağ tıklayın."
+
+#: Arayuz/AnaForm.cs:141
+msgid "File"
+msgstr "Dosya"
+
+#: Arayuz/AnaForm.cs:144
+msgid "Open log"
+msgstr "Günlüğü aç"
+
+#: Arayuz/AnaForm.cs:145
+#: Arayuz/TepsiUygulamasi.cs:56
+msgid "Open data folder"
+msgstr "Veri klasörünü aç"
+
+#: Arayuz/AnaForm.cs:147
+msgid "Close window"
+msgstr "Pencereyi kapat"
+
+#: Arayuz/AnaForm.cs:148
+msgid "The program keeps running in the tray. Exit is in the tray menu."
+msgstr "Program tepside çalışmaya devam eder. Çıkış tepsi menüsündedir."
+
+#: Arayuz/AnaForm.cs:150
+msgid "Actions"
+msgstr "İşlemler"
+
+#: Arayuz/AnaForm.cs:152
+#: Arayuz/AnaForm.cs:206
+#: Arayuz/AnaForm.cs:271
+#: Arayuz/AnaForm.cs:577
+msgid "Restart"
+msgstr "Yeniden başlat"
+
+#: Arayuz/AnaForm.cs:153
+#: Arayuz/AnaForm.cs:207
+#: Arayuz/AnaForm.cs:274
+#: Arayuz/AnaForm.cs:641
+msgid "Start"
+msgstr "Başlat"
+
+#: Arayuz/AnaForm.cs:161
+msgid "Stop sequential start"
+msgstr "Sıralı başlatmayı durdur"
+
+#: Arayuz/AnaForm.cs:165
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: Arayuz/AnaForm.cs:166
+msgid "Ignored apps..."
+msgstr "Yok sayılanlar..."
+
+#: Arayuz/AnaForm.cs:167
+msgid "Apps that are not watched. They do not appear in the list, so they are restored from here."
+msgstr "İzlenmeyen uygulamalar. Listede görünmedikleri için geri almak buradan yapılır."
+
+#: Arayuz/AnaForm.cs:168
+msgid "Protected apps..."
+msgstr "Korumalılar..."
+
+#: Arayuz/AnaForm.cs:169
+msgid "Apps run as administrator..."
+msgstr "Yönetici yetkisiyle başlatılanlar..."
+
+#: Arayuz/AnaForm.cs:170
+msgid "Timings and behavior..."
+msgstr "Süreler ve davranış..."
+
+#: Arayuz/AnaForm.cs:171
+msgid "Appearance..."
+msgstr "Görünüm..."
+
+#: Arayuz/AnaForm.cs:172
+msgid "Tray icon color for a light and a dark taskbar."
+msgstr "Açık ve koyu görev çubuğu için tepsi simgesinin rengi."
+
+#: Arayuz/AnaForm.cs:175
+msgid "About"
+msgstr "Hakkında"
+
+#: Arayuz/AnaForm.cs:209
+#: Arayuz/AnaForm.cs:231
+#: Arayuz/AnaForm.cs:339
+msgid "Protected"
+msgstr "Korumalı"
+
+#: Arayuz/AnaForm.cs:211
+msgid "Not closed and reopened, not started when it is not running; only the icon message can be sent."
+msgstr "Kapatılıp açılmaz, çalışmıyorsa başlatılmaz; yalnızca simge iletisi gönderilebilir."
+
+#: Arayuz/AnaForm.cs:213
+msgid "protected"
+msgstr "korumalı"
+
+#: Arayuz/AnaForm.cs:214
+#: Arayuz/AnaForm.cs:234
+msgid "Run as administrator"
+msgstr "Yönetici yetkisiyle başlat"
+
+#: Arayuz/AnaForm.cs:216
+msgid "run as administrator"
+msgstr "yönetici yetkisiyle başlatılanlar"
+
+#: Arayuz/AnaForm.cs:217
+#: Arayuz/AnaForm.cs:238
+msgid "Ignore"
+msgstr "Yok say"
+
+#: Arayuz/AnaForm.cs:219
+msgid "The app is no longer watched and leaves the list. To undo: Settings > Ignored apps."
+msgstr "Uygulama hiç izlenmez ve listeden kalkar. Geri almak için: Ayarlar > Yok sayılanlar."
+
+#: Arayuz/AnaForm.cs:221
+msgid "ignored"
+msgstr "yok sayılanlar"
+
+#: Arayuz/AnaForm.cs:273
+msgid "The selected apps are protected."
+msgstr "Seçilenler korumalı."
+
+#: Arayuz/AnaForm.cs:276
+msgid "The selected apps are protected; start them yourself."
+msgstr "Seçilenler korumalı; kendiniz başlatın."
+
+#: Arayuz/AnaForm.cs:286
+msgid "{0} {2} the {1} list"
+msgstr "{0} {1} listesine {2}"
+
+#: Arayuz/AnaForm.cs:286
+#: Arayuz/AnaForm.cs:494
+msgid "added to"
+msgstr "eklendi"
+
+#: Arayuz/AnaForm.cs:286
+#: Arayuz/AnaForm.cs:494
+msgid "removed from"
+msgstr "çıkarıldı"
+
+#: Arayuz/AnaForm.cs:291
+msgid "{0} added to the ignored apps. To undo: Settings > Ignored apps."
+msgstr "{0} yok sayılanlara eklendi. Geri almak için: Ayarlar > Yok sayılanlar."
+
+#: Arayuz/AnaForm.cs:300
+msgid "Setting: "
+msgstr "Ayar: "
+
+#: Arayuz/AnaForm.cs:307
+msgid "The new language is applied when the program restarts."
+msgstr "Yeni dil program yeniden başlayınca uygulanır."
+
+#: Arayuz/AnaForm.cs:308
+msgid "The new theme was applied to the tray menu at once. Windows get it when the program restarts."
+msgstr "Yeni tema tepsi menüsüne hemen uygulandı. Pencerelere program yeniden başlayınca uygulanır."
+
+#: Arayuz/AnaForm.cs:310
+msgid "Restart TrayRevive now? Watching stops for a few seconds; settings and the snapshot are kept."
+msgstr "TrayRevive şimdi yeniden başlatılsın mı? İzleme birkaç saniye kesilir; ayarlar ve anlık görüntü korunur."
+
+#: Arayuz/AnaForm.cs:333
+#: Arayuz/AnlikGoruntuForm.cs:52
+msgid "App"
+msgstr "Uygulama"
+
+#: Arayuz/AnaForm.cs:334
+#: Arayuz/AnlikGoruntuForm.cs:53
+msgid "Status"
+msgstr "Durum"
+
+#: Arayuz/AnaForm.cs:335
+msgid "Taskbar"
+msgstr "Görev çubuğu"
+
+#: Arayuz/AnaForm.cs:336
+msgid "Display"
+msgstr "Ekran"
+
+#: Arayuz/AnaForm.cs:338
+msgid "The first display is where the icon really is: the Windows main taskbar. The others are displays with a DisplayFusion taskbar, where a copy of the icon appears. DisplayFusion can turn off the tray area per taskbar; that setting is not read. Resolutions are in the information line above the list."
+msgstr "İlk ekran simgenin asıl yeri: Windows'un ana görev çubuğu. Diğerleri DisplayFusion görev çubuğu bulunan ekranlar; simgenin kopyası oralarda görünür. DisplayFusion'da tepsi alanı çubuk başına kapatılabilir, bu ayar okunmaz. Çözünürlükler listenin üstündeki bilgi satırında."
+
+#: Arayuz/AnaForm.cs:339
+msgid "Not closed and reopened; only the icon message can be sent"
+msgstr "Kapatılıp açılmaz; yalnızca simge iletisi gönderilebilir"
+
+#: Arayuz/AnaForm.cs:340
+#: Arayuz/AnlikGoruntuForm.cs:54
+msgid "Tooltip"
+msgstr "İpucu"
+
+#: Arayuz/AnaForm.cs:341
+msgid "Start type"
+msgstr "Başlatma"
+
+#: Arayuz/AnaForm.cs:342
+#: Arayuz/AnlikGoruntuForm.cs:55
+msgid "Path"
+msgstr "Yol"
+
+#: Arayuz/AnaForm.cs:343
+msgid "Command line"
+msgstr "Komut satırı"
+
+#: Arayuz/AnaForm.cs:363
+msgid "choosing"
+msgstr "seçiliyor"
+
+#: Arayuz/AnaForm.cs:365
+msgid "No snapshot. Use \"Take snapshot\" to save the current state of the tray.   Reader: {0}"
+msgstr "Anlık görüntü yok. \"Anlık görüntü al\" ile tepsinin şu anki hâlini kaydedin.   Okuyucu: {0}"
+
+#: Arayuz/AnaForm.cs:366
+msgid "Snapshot: {0:dd.MM.yyyy HH:mm}, {1} icons.   Reader: {2}"
+msgstr "Anlık görüntü: {0:dd.MM.yyyy HH:mm}, {1} simge.   Okuyucu: {2}"
+
+#: Arayuz/AnaForm.cs:368
+msgid "Taskbars: Windows main {0}; "
+msgstr "Görev çubukları: Windows ana {0}; "
+
+#: Arayuz/AnaForm.cs:381
+msgid "--- Explorer restarted at {0:HH:mm:ss}: {1}"
+msgstr "--- Explorer {0:HH:mm:ss} yeniden başladı: {1}"
+
+#: Arayuz/AnaForm.cs:383
+msgid "    Still missing: "
+msgstr "    Hâlâ eksik: "
+
+#: Arayuz/AnaForm.cs:383
+msgid "  -> right-click the row and try \"Restart\""
+msgstr "  -> satıra sağ tıklayıp \"Yeniden başlat\" deneyebilirsiniz"
+
+#: Arayuz/AnaForm.cs:385
+msgid "    Message could not be sent because the app runs as administrator: "
+msgstr "    Yönetici yetkisiyle çalıştığı için ileti gönderilemeyen: "
+
+#: Arayuz/AnaForm.cs:386
+msgid "  -> right-click the row and use \"Send icon message\" to send it with administrator approval"
+msgstr "  -> satıra sağ tıklayıp \"Simge iletisi gönder\" ile yönetici izniyle gönderebilirsiniz"
+
+#: Arayuz/AnaForm.cs:391
+msgid "Reading the tray..."
+msgstr "Tepsi okunuyor..."
+
+#: Arayuz/AnaForm.cs:394
+msgid "As of {0:HH:mm:ss}: {1} missing, {2} not running, {3} not in the snapshot"
+msgstr "{0:HH:mm:ss} itibarıyla: {1} eksik, {2} çalışmıyor, {3} görüntüde olmayan"
+
+#: Arayuz/AnaForm.cs:400
+#: Arayuz/AnlikGoruntuForm.cs:66
+msgid "In the tray"
+msgstr "Tepside"
+
+#: Arayuz/AnaForm.cs:401
+#: Arayuz/AnlikGoruntuForm.cs:71
+msgid "Running, icon missing"
+msgstr "Çalışıyor, simgesi yok"
+
+#: Arayuz/AnaForm.cs:402
+#: Arayuz/AnlikGoruntuForm.cs:71
+msgid "Not running"
+msgstr "Çalışmıyor"
+
+#: Arayuz/AnaForm.cs:403
+msgid "Not in the snapshot (new)"
+msgstr "Görüntüde yok (yeni)"
+
+#: Arayuz/AnaForm.cs:408
+msgid "Windows, visible area"
+msgstr "Windows, görünür alan"
+
+#: Arayuz/AnaForm.cs:409
+msgid "Windows, hidden icons"
+msgstr "Windows, gizli simgeler"
+
+#: Arayuz/AnaForm.cs:419
+msgid "Store app"
+msgstr "Mağaza uygulaması"
+
+#: Arayuz/AnaForm.cs:420
+msgid "Store component ({0})"
+msgstr "Mağaza bileşeni ({0})"
+
+#: Arayuz/AnaForm.cs:421
+msgid "Direct"
+msgstr "Doğrudan"
+
+#: Arayuz/AnaForm.cs:462
+msgid " + DisplayFusion"
+msgstr " + DisplayFusion"
+
+#: Arayuz/AnaForm.cs:465
+msgid ", admin"
+msgstr ", yönetici"
+
+#: Arayuz/AnaForm.cs:494
+msgid "{0} {1} the protected list"
+msgstr "{0} korumalı listesine {1}"
+
+#: Arayuz/AnaForm.cs:514
+#: Arayuz/AnaForm.cs:570
+msgid "No selected row has an app that is running with its icon missing."
+msgstr "Seçili satırlarda çalıştığı hâlde simgesi eksik bir uygulama yok."
+
+#: Arayuz/AnaForm.cs:521
+msgid "{0}: sending TaskbarCreated..."
+msgstr "{0}: TaskbarCreated gönderiliyor..."
+
+#: Arayuz/AnaForm.cs:523
+msgid "Manual TaskbarCreated -> {0}: {1} windows, {2} sent"
+msgstr "Elle TaskbarCreated -> {0}: {1} pencere, {2} gönderildi"
+
+#: Arayuz/AnaForm.cs:524
+msgid ", {0} refused"
+msgstr ", {0} reddedildi"
+
+#: Arayuz/AnaForm.cs:533
+msgid "These apps run as administrator, so the message could not be sent with normal rights:\n"
+msgstr "Şu uygulamalar yönetici yetkisiyle çalıştığı için ileti normal yetkiyle gönderilemedi:\n"
+
+#: Arayuz/AnaForm.cs:535
+msgid "\n\nSend it with administrator approval? Windows asks for approval for each app."
+msgstr "\n\nYönetici izniyle gönderilsin mi? Windows her uygulama için izin ister."
+
+#: Arayuz/AnaForm.cs:539
+msgid "{0}: sending TaskbarCreated with administrator approval..."
+msgstr "{0}: yönetici izniyle TaskbarCreated gönderiliyor..."
+
+#: Arayuz/AnaForm.cs:541
+msgid "TaskbarCreated with administrator approval -> {0}: {1}"
+msgstr "Yönetici izniyle TaskbarCreated -> {0}: {1}"
+
+#: Arayuz/AnaForm.cs:541
+msgid "sent"
+msgstr "gönderildi"
+
+#: Arayuz/AnaForm.cs:546
+msgid "Waiting 8 seconds for the icons to come back..."
+msgstr "Simgelerin gelmesi için 8 saniye bekleniyor..."
+
+#: Arayuz/AnaForm.cs:553
+msgid "Manual message result: {0} came back, {1} still missing"
+msgstr "Elle ileti sonucu: geri gelen {0}, hâlâ eksik {1}"
+
+#: Arayuz/AnaForm.cs:554
+msgid "Icon came back:\n"
+msgstr "Simgesi geri gelen:\n"
+
+#: Arayuz/AnaForm.cs:555
+msgid "Still missing (you can try restarting):\n"
+msgstr "Hâlâ eksik (yeniden başlatmayı deneyebilirsiniz):\n"
+
+#: Arayuz/AnaForm.cs:556
+msgid "Message not sent because of administrator rights:\n"
+msgstr "Yönetici yetkisi nedeniyle ileti gönderilemeyen:\n"
+
+#: Arayuz/AnaForm.cs:569
+msgid "All selected apps are protected. Protected apps are not closed and reopened:\n"
+msgstr "Seçilenlerin hepsi korumalı. Korumalı uygulamalar kapatılıp açılmaz:\n"
+
+#: Arayuz/AnaForm.cs:573
+msgid "These apps will be closed and opened again:\n"
+msgstr "Şu uygulamalar kapatılıp yeniden açılacak:\n"
+
+#: Arayuz/AnaForm.cs:574
+msgid "\n\nA close message is sent to their windows first; apps that do not close within {0} seconds are ended."
+msgstr "\n\nÖnce pencerelerine kapan iletisi gönderilir; {0} saniyede kapanmayanlar zorla sonlandırılır."
+
+#: Arayuz/AnaForm.cs:575
+#: Arayuz/AnaForm.cs:697
+msgid "\n\nSkipped because they are protected:\n"
+msgstr "\n\nKorumalı oldukları için atlanacak:\n"
+
+#: Arayuz/AnaForm.cs:576
+#: Arayuz/AnaForm.cs:640
+#: Arayuz/AnaForm.cs:698
+msgid "\n\nContinue?"
+msgstr "\n\nDevam edilsin mi?"
+
+#: Arayuz/AnaForm.cs:593
+msgid "Restarting {0} as administrator; Windows may ask for approval..."
+msgstr "{0} yönetici yetkisiyle yeniden başlatılıyor; Windows izin isteyebilir..."
+
+#: Arayuz/AnaForm.cs:597
+msgid "Could not restart as administrator: {0} - {1}"
+msgstr "Yönetici yetkisiyle yeniden başlatılamadı: {0} - {1}"
+
+#: Arayuz/AnaForm.cs:601
+msgid "restarted with administrator rights"
+msgstr "yönetici yetkisiyle yeniden başlatıldı"
+
+#: Arayuz/AnaForm.cs:606
+msgid "Closing {0}..."
+msgstr "{0} kapatılıyor..."
+
+#: Arayuz/AnaForm.cs:610
+msgid "Could not close, not started: {0} ({1})"
+msgstr "Kapatılamadı, başlatılmadı: {0} ({1})"
+
+#: Arayuz/AnaForm.cs:611
+msgid "{0}: could not be closed"
+msgstr "{0}: kapatılamadı"
+
+#: Arayuz/AnaForm.cs:612
+msgid " (runs as administrator; it is a Store app, so the helper cannot close it)"
+msgstr " (yönetici yetkisiyle çalışıyor; Mağaza uygulaması olduğu için yardımcıyla kapatılamaz)"
+
+#: Arayuz/AnaForm.cs:613
+msgid ", not started"
+msgstr ", başlatılmadı"
+
+#: Arayuz/AnaForm.cs:616
+#: Arayuz/AnaForm.cs:649
+msgid "Starting {0}..."
+msgstr "{0} başlatılıyor..."
+
+#: Arayuz/AnaForm.cs:617
+msgid "restarted"
+msgstr "yeniden başlatıldı"
+
+#: Arayuz/AnaForm.cs:634
+msgid "All selected apps are protected; start them yourself:\n"
+msgstr "Seçilenlerin hepsi korumalı; onları kendiniz başlatın:\n"
+
+#: Arayuz/AnaForm.cs:635
+msgid "No selected row has an app that is not running."
+msgstr "Seçili satırlarda çalışmayan bir uygulama yok."
+
+#: Arayuz/AnaForm.cs:638
+msgid "These apps will be started with the command line from the snapshot:\n"
+msgstr "Şu uygulamalar anlık görüntüdeki komut satırıyla başlatılacak:\n"
+
+#: Arayuz/AnaForm.cs:650
+#: Arayuz/AnaForm.cs:726
+#: Arayuz/AnaForm.cs:729
+msgid "started"
+msgstr "başlatıldı"
+
+#: Arayuz/AnaForm.cs:666
+msgid "Sequential start will stop after the current app..."
+msgstr "Sıralı başlatma, şu anki uygulama bitince durdurulacak..."
+
+#: Arayuz/AnaForm.cs:684
+msgid "All apps that are not running are protected; start them yourself:\n"
+msgstr "Çalışmayan uygulamaların hepsi korumalı; onları kendiniz başlatın:\n"
+
+#: Arayuz/AnaForm.cs:685
+msgid "Every app in the snapshot is running."
+msgstr "Anlık görüntüde olup çalışmayan bir uygulama yok."
+
+#: Arayuz/AnaForm.cs:692
+msgid "{0} apps from the snapshot are not running and will be started in this order:\n"
+msgstr "Anlık görüntüde olup çalışmayan {0} uygulama bu sırayla başlatılacak:\n"
+
+#: Arayuz/AnaForm.cs:693
+msgid " (with administrator approval)"
+msgstr " (yönetici izniyle)"
+
+#: Arayuz/AnaForm.cs:694
+msgid "\n\nBefore each app, TrayRevive waits for total CPU usage to fall below {0}%. "
+msgstr "\n\nHer uygulamadan önce toplam işlemci kullanımının %{0} altına inmesi beklenir. "
+
+#: Arayuz/AnaForm.cs:695
+msgid "At least {0} and at most {1} seconds pass between two starts. "
+msgstr "İki başlatma arasında en az {0}, en çok {1} saniye geçer. "
+
+#: Arayuz/AnaForm.cs:696
+msgid "An app that starts by itself before its turn is skipped. You can stop at any time with \"Stop\"."
+msgstr "Sırası gelene kadar kendiliğinden açılan uygulama atlanır. \"Durdur\" ile istediğiniz an durdurabilirsiniz."
+
+#: Arayuz/AnaForm.cs:704
+msgid "Stop"
+msgstr "Durdur"
+
+#: Arayuz/AnaForm.cs:708
+msgid "Sequential start began: {0} apps, threshold {1}%, {2}-{3} s"
+msgstr "Sıralı başlatma başladı: {0} uygulama, eşik %{1}, {2}-{3} sn"
+
+#: Arayuz/AnaForm.cs:721
+msgid "Sequential start: {0} started by itself, skipped"
+msgstr "Sıralı başlatma: {0} kendiliğinden açılmış, atlandı"
+
+#: Arayuz/AnaForm.cs:722
+msgid "{0}: started by itself, skipped"
+msgstr "{0}: kendiliğinden açılmış, atlandı"
+
+#: Arayuz/AnaForm.cs:725
+msgid "{0} Starting {1}..."
+msgstr "{0} {1} başlatılıyor..."
+
+#: Arayuz/AnaForm.cs:735
+msgid "Sequential start stopped; not started: "
+msgstr "Sıralı başlatma durduruldu; başlatılmayan: "
+
+#: Arayuz/AnaForm.cs:736
+msgid "\nStopped. Not started:\n"
+msgstr "\nDurduruldu. Başlatılmayan:\n"
+
+#: Arayuz/AnaForm.cs:748
+msgid "Sequential start finished: {0} apps started"
+msgstr "Sıralı başlatma bitti: {0} uygulama başlatıldı"
+
+#: Arayuz/AnaForm.cs:767
+msgid "{0} Waiting for {1}: CPU {2:0}% (threshold {3}%), {4}/{5} s"
+msgstr "{0} {1} için bekleniyor: işlemci %{2:0} (eşik %{3}), {4}/{5} sn"
+
+#: Arayuz/AnaForm.cs:771
+msgid "Sequential start: CPU did not fall below {1}% within {0} s (last reading {2:0}%); starting {3} anyway"
+msgstr "Sıralı başlatma: işlemci {0} sn içinde %{1} altına inmedi (son ölçüm %{2:0}); {3} yine de başlatılıyor"
+
+#: Arayuz/AnaForm.cs:793
+#: Arayuz/AnaForm.cs:807
+msgid "Starting {0} as administrator; Windows may ask for approval..."
+msgstr "{0} yönetici yetkisiyle başlatılıyor; Windows izin isteyebilir..."
+
+#: Arayuz/AnaForm.cs:795
+#: Arayuz/AnaForm.cs:809
+msgid "{0} with administrator rights"
+msgstr "yönetici yetkisiyle {0}"
+
+#: Arayuz/AnaForm.cs:802
+msgid "{0} needs administrator rights; it could not be started with normal rights (Windows error 740).\n\nStart it with administrator approval? If you choose Yes, it will also be started as administrator from now on. You can remove this from the right-click menu or from Settings > Apps run as administrator."
+msgstr "{0} yönetici yetkisi istiyor; normal yetkiyle başlatılamadı (Windows hata 740).\n\nYönetici izniyle başlatılsın mı? Evet derseniz bundan sonra da yönetici yetkisiyle başlatılır. Bunu sağ tık menüsünden ya da Ayarlar > Yönetici yetkisiyle başlatılanlar'dan kaldırabilirsiniz."
+
+#: Arayuz/AnaForm.cs:806
+msgid "{0} added to the apps run as administrator (error 740)"
+msgstr "{0} yönetici yetkisiyle başlatılanlar listesine eklendi (hata 740)"
+
+#: Arayuz/AnaForm.cs:814
+msgid "Could not start: {0} - {1}"
+msgstr "Başlatılamadı: {0} - {1}"
+
+#: Arayuz/AnaForm.cs:815
+msgid "{0}: could not be started - {1}"
+msgstr "{0}: başlatılamadı - {1}"
+
+#: Arayuz/AnaForm.cs:826
+msgid "Started but closed itself: {0}"
+msgstr "Başlatıldı ama kendini kapattı: {0}"
+
+#: Arayuz/AnaForm.cs:827
+msgid "{0}: started but closed within a few seconds"
+msgstr "{0}: başlatıldı ama birkaç saniye içinde kapandı"
+
+#: Arayuz/AnaForm.cs:836
+msgid "Waiting 20 seconds for the icons to come back..."
+msgstr "Simgelerin gelmesi için 20 saniye bekleniyor..."
+
+#: Arayuz/AnaForm.cs:844
+msgid "Started but the icon did not appear: "
+msgstr "Başlatıldı ama simgesi gelmedi: "
+
+#: Arayuz/AnaForm.cs:845
+msgid "\nIcon not back yet: "
+msgstr "\nSimgesi henüz gelmeyen: "
+
+#: Arayuz/AnaForm.cs:846
+msgid "\nSome apps add their icon late; check again with Refresh in a minute."
+msgstr "\nBazı uygulamalar simgesini geç ekler; bir dakika sonra Yenile ile bakın."
+
+#: Arayuz/AnlikGoruntuForm.cs:25
+msgid "Save"
+msgstr "Kaydet"
+
+#: Arayuz/AnlikGoruntuForm.cs:37
+msgid "Snapshot - choose what to keep"
+msgstr "Anlık görüntü - kalacakları seçin"
+
+#: Arayuz/AnlikGoruntuForm.cs:49
+msgid "Checked icons are saved to the new snapshot; unchecked ones are removed from it. An app removed from the snapshot is not watched: its icon is not brought back when lost, and \"Start missing apps\" does not start it. If it shows up in the tray later, it appears in the list as a yellow (new) row."
+msgstr "İşaretli simgeler yeni anlık görüntüye kaydedilir, işareti kaldırılanlar görüntüden çıkarılır. Görüntüden çıkan uygulama izlenmez, simgesi kaybolunca geri getirilmez ve çalışmıyorsa \"Çalışmayanları başlat\" onu başlatmaz. İleride tepside görünürse listede sarı (yeni) satır olur."
+
+#: Arayuz/AnlikGoruntuForm.cs:56
+msgid "In the tray now ({0})"
+msgstr "Şu an tepside ({0})"
+
+#: Arayuz/AnlikGoruntuForm.cs:57
+msgid "In the previous snapshot, not in the tray now ({0})"
+msgstr "Önceki görüntüde var, şu an tepside yok ({0})"
+
+#: Arayuz/AnlikGoruntuForm.cs:66
+msgid "In the tray, not in the previous snapshot"
+msgstr "Tepside, önceki görüntüde yok"
+
+#: Arayuz/AnlikGoruntuForm.cs:80
+msgid "Check all"
+msgstr "Tümünü işaretle"
+
+#: Arayuz/AnlikGoruntuForm.cs:81
+msgid "Check none"
+msgstr "Hiçbirini işaretleme"
+
+#: Arayuz/AnlikGoruntuForm.cs:82
+msgid "Uncheck those not in the tray"
+msgstr "Tepside olmayanları kaldır"
+
+#: Arayuz/AnlikGoruntuForm.cs:85
+#: Arayuz/AyarlarForm.cs:97
+msgid "Cancel"
+msgstr "İptal"
+
+#: Arayuz/AnlikGoruntuForm.cs:217
+msgid "To save: {0}   To remove: {1}"
+msgstr "Kaydedilecek: {0}   Çıkarılacak: {1}"
+
+#: Arayuz/AyarlarForm.cs:30
+msgid "Also log freezes of the DisplayFusion and Windows taskbars on other displays"
+msgstr "DisplayFusion'ın ve Windows'un diğer ekranlardaki görev çubuklarının donmasını da günlüğe yaz"
+
+#: Arayuz/AyarlarForm.cs:35
+msgid "When Explorer restarts, send the icon message to apps with a missing icon without asking"
+msgstr "Explorer yeniden başlayınca simgesi eksik uygulamalara sormadan simge iletisi gönder"
+
+#: Arayuz/AyarlarForm.cs:41
+msgid "TrayRevive - Settings"
+msgstr "TrayRevive - Ayarlar"
+
+#: Arayuz/AyarlarForm.cs:52
+msgid "These apps are never watched: they do not appear in the comparison list, they are not added to the snapshot, and no message is sent to them when Explorer restarts.\n\nAn app removed from this list is watched again if it is in the snapshot. If it is not (the snapshot was taken while it was ignored), it appears as a yellow row while in the tray; take a new snapshot to protect it."
+msgstr "Bu uygulamalar hiç izlenmez: karşılaştırma listesinde görünmez, anlık görüntüye alınmaz, Explorer yeniden başlayınca onlara ileti gönderilmez.\n\nListeden çıkarılan uygulama anlık görüntüde kayıtlıysa yeniden izlenir. Kayıtlı değilse (yok sayılırken görüntü alındıysa) tepsideyken sarı satır olarak görünür; korunması için yeni anlık görüntü alın."
+
+#: Arayuz/AyarlarForm.cs:54
+msgid "These apps are not closed and reopened, and not started when they are not running. If their icon is missing, only the icon message is sent."
+msgstr "Bu uygulamalar kapatılıp açılmaz, çalışmıyorlarsa başlatılmaz. Simgeleri eksikse yalnızca simge iletisi gönderilir."
+
+#: Arayuz/AyarlarForm.cs:57
+msgid "Start and Restart open these apps with administrator rights. TrayRevive itself keeps normal rights; for this task it opens an elevated copy of itself, and Windows asks for administrator approval (UAC) each time. An app that runs as administrator is restarted the same way even if it is not in this list, because a program with normal rights cannot close it.\n\nWhen a normal start fails with error 740, the program offers to add the app to this list. Not applied to Store apps."
+msgstr "Bu uygulamalar Başlat ve Yeniden başlat ile yönetici yetkisinde açılır. TrayRevive normal yetkide kalır; bu iş için kendisinin yönetici yetkili bir kopyasını açar, Windows her seferinde yönetici izni (UAC) ister. Yönetici yetkisiyle çalışan bir uygulama bu listede olmasa da yeniden başlatılırken aynı yol kullanılır, çünkü normal yetkili program onu kapatamaz.\n\nNormal yetkiyle başlatma 740 hatası verdiğinde program uygulamayı bu listeye eklemeyi önerir. Mağaza uygulamalarına uygulanmaz."
+
+#: Arayuz/AyarlarForm.cs:73
+msgid "Taskbar polling interval (seconds)"
+msgstr "Görev çubuğu yoklama aralığı (saniye)"
+
+#: Arayuz/AyarlarForm.cs:74
+msgid "Polling interval while the taskbar is frozen (seconds)"
+msgstr "Görev çubuğu donmuşken yoklama aralığı (saniye)"
+
+#: Arayuz/AyarlarForm.cs:75
+msgid "Minimum wait after Explorer restarts, before comparing (seconds)"
+msgstr "Explorer yeniden başlayınca karşılaştırmadan önce en az bekleme (saniye)"
+
+#: Arayuz/AyarlarForm.cs:76
+msgid "With no snapshot, wait after startup before the first snapshot (seconds)"
+msgstr "Görüntü yoksa, bilgisayar açıldıktan sonra ilk görüntü için bekleme (saniye)"
+
+#: Arayuz/AyarlarForm.cs:77
+msgid "When restarting, wait after the close message before ending the app (seconds)"
+msgstr "Yeniden başlatırken kapan iletisinden sonra zorla sonlandırmaya kadar bekleme (saniye)"
+
+#: Arayuz/AyarlarForm.cs:78
+msgid "Start missing apps: CPU usage must fall below this to move to the next app (%)"
+msgstr "Çalışmayanları başlat: sıradakine geçmek için işlemci kullanımı şunun altına insin (%)"
+
+#: Arayuz/AyarlarForm.cs:79
+msgid "Start missing apps: minimum wait between two apps (seconds)"
+msgstr "Çalışmayanları başlat: iki uygulama arasında en az bekleme (saniye)"
+
+#: Arayuz/AyarlarForm.cs:80
+msgid "Start missing apps: maximum wait even if CPU usage stays high (seconds)"
+msgstr "Çalışmayanları başlat: işlemci inmese de en çok bekleme (saniye)"
+
+#: Arayuz/AyarlarForm.cs:89
+#: Arayuz/AyarlarForm.cs:249
+msgid "Ignored"
+msgstr "Yok sayılanlar"
+
+#: Arayuz/AyarlarForm.cs:90
+#: Arayuz/AyarlarForm.cs:250
+msgid "Protected apps"
+msgstr "Korumalılar"
+
+#: Arayuz/AyarlarForm.cs:91
+msgid "Administrator"
+msgstr "Yönetici yetkisiyle"
+
+#: Arayuz/AyarlarForm.cs:92
+msgid "Timings"
+msgstr "Süreler"
+
+#: Arayuz/AyarlarForm.cs:93
+msgid "Appearance"
+msgstr "Görünüm"
+
+#: Arayuz/AyarlarForm.cs:96
+msgid "OK"
+msgstr "Tamam"
+
+#: Arayuz/AyarlarForm.cs:160
+msgid "light"
+msgstr "açık"
+
+#: Arayuz/AyarlarForm.cs:160
+msgid "dark"
+msgstr "koyu"
+
+#: Arayuz/AyarlarForm.cs:164
+msgid "The tray icon color is chosen by the taskbar theme and changes when the Windows theme changes. Windows currently shows the taskbar in {0} mode and apps in {1} mode (Windows mode and app mode under Settings > Personalization > Colors). The window and title bar icon is always cyan."
+msgstr "Tepsi simgesinin rengi görev çubuğunun temasına göre seçilir; Windows'ta tema değişince simge de değişir. Windows şu an görev çubuğunu {0}, uygulamaları {1} temada gösteriyor (Ayarlar > Kişiselleştirme > Renkler'deki Windows kipi ve uygulama kipi). Pencerelerin ve başlık çubuğunun simgesi her zaman camgöbeğidir."
+
+#: Arayuz/AyarlarForm.cs:168
+msgid "Taskbar in light mode"
+msgstr "Görev çubuğu açık temadayken"
+
+#: Arayuz/AyarlarForm.cs:169
+msgid "Taskbar in dark mode"
+msgstr "Görev çubuğu koyu temadayken"
+
+#: Arayuz/AyarlarForm.cs:172
+msgid "Program theme"
+msgstr "Program teması"
+
+#: Arayuz/AyarlarForm.cs:180
+msgid "Sets windows, the list, menus and the title bar together. With \"Follow Windows\" selected, windows follow the Windows app mode and the tray menu follows the taskbar mode, the same way Windows' own tray menus do. The tray menu switches to the new theme at once, windows when the program restarts."
+msgstr "Pencereleri, listeyi, menüleri ve başlık çubuğunu birlikte belirler. \"Windows'u izle\" seçiliyken pencereler Windows'un uygulama temasını, tepsi menüsü görev çubuğunun temasını izler; Windows'un kendi tepsi menüleri de böyledir. Tepsi menüsü yeni temaya hemen geçer, pencereler program yeniden başlayınca."
+
+#: Arayuz/AyarlarForm.cs:187
+msgid "Language"
+msgstr "Dil"
+
+#: Arayuz/AyarlarForm.cs:195
+msgid "Menus, windows and the log use this language after the program restarts. \"Follow Windows\" uses the Windows display language if TrayRevive has a translation for it, otherwise English."
+msgstr "Menüler, pencereler ve günlük program yeniden başlayınca bu dile geçer. \"Windows'u izle\" seçiliyken TrayRevive'da çevirisi varsa Windows'un görüntü dili, yoksa İngilizce kullanılır."
+
+#: Arayuz/AyarlarForm.cs:251
+msgid "Apps run as administrator"
+msgstr "Yönetici yetkisiyle başlatılanlar"
+
+#: Arayuz/AyarlarForm.cs:293
+msgid "Added to the {0} list: {1}"
+msgstr "{0} listesine eklendi: {1}"
+
+#: Arayuz/AyarlarForm.cs:294
+msgid "Removed from the {0} list: {1}"
+msgstr "{0} listesinden çıkarıldı: {1}"
+
+#: Arayuz/AyarlarForm.cs:306
+msgid "Process name, example: Magician"
+msgstr "Süreç adı, örnek: Magician"
+
+#: Arayuz/AyarlarForm.cs:307
+msgid "Remove selected"
+msgstr "Seçilenleri çıkar"
+
+#: Arayuz/AyarlarForm.cs:308
+msgid "Add"
+msgstr "Ekle"
+
+#: Arayuz/HakkindaForm.cs:33
+msgid "About TrayRevive"
+msgstr "TrayRevive hakkında"
+
+#: Arayuz/HakkindaForm.cs:86
+msgid "Version {0}"
+msgstr "Sürüm {0}"
+
+#: Arayuz/HakkindaForm.cs:86
+msgid " (build {0})"
+msgstr " (derleme {0})"
+
+#: Arayuz/HakkindaForm.cs:87
+msgid "Brings back tray icons that disappeared, without restarting the app when possible."
+msgstr "Tepsiden kaybolan simgeleri, mümkünse uygulamayı yeniden başlatmadan geri getirir."
+
+#: Arayuz/HakkindaForm.cs:88
+msgid "Copyright (c) 2026 Gürsu Bilişim. Distributed under the MIT license."
+msgstr "Copyright (c) 2026 Gürsu Bilişim. MIT lisansıyla dağıtılır."
+
+#: Arayuz/HakkindaForm.cs:89
+msgid "GitHub repository"
+msgstr "GitHub deposu"
+
+#: Arayuz/HakkindaForm.cs:90
+msgid "Releases and downloads"
+msgstr "Sürümler ve indirmeler"
+
+#: Arayuz/HakkindaForm.cs:91
+msgid "Report a problem"
+msgstr "Sorun bildir"
+
+#: Arayuz/HakkindaForm.cs:98
+msgid "Copy version info"
+msgstr "Sürüm bilgisini kopyala"
+
+#: Arayuz/HakkindaForm.cs:105
+msgid "Close"
+msgstr "Kapat"
+
+#: Arayuz/PencereYerleri.cs:122
+msgid "Could not save window position: "
+msgstr "Pencere yeri kaydedilemedi: "
+
+#: Arayuz/Tema.cs:32
+msgid "Follow Windows"
+msgstr "Windows'u izle"
+
+#: Arayuz/Tema.cs:33
+msgid "Light"
+msgstr "Açık"
+
+#: Arayuz/Tema.cs:34
+msgid "Dark"
+msgstr "Koyu"
+
+#: Arayuz/TepsiUygulamasi.cs:43
+msgid "Open window"
+msgstr "Pencereyi aç"
+
+#: Arayuz/TepsiUygulamasi.cs:45
+msgid "Check now"
+msgstr "Şimdi denetle"
+
+#: Arayuz/TepsiUygulamasi.cs:46
+msgid "Settings..."
+msgstr "Ayarlar..."
+
+#: Arayuz/TepsiUygulamasi.cs:53
+msgid "Start with Windows"
+msgstr "Windows ile başlat"
+
+#: Arayuz/TepsiUygulamasi.cs:57
+msgid "Create diagnostics file"
+msgstr "Tanı dosyası oluştur"
+
+#: Arayuz/TepsiUygulamasi.cs:59
+msgid "Exit"
+msgstr "Çıkış"
+
+#: Arayuz/TepsiUygulamasi.cs:77
+msgid "{0} apps have a missing icon"
+msgstr "{0} uygulamanın simgesi eksik"
+
+#: Arayuz/TepsiUygulamasi.cs:98
+msgid "Explorer restarted, {0} icons did not come back"
+msgstr "Explorer yeniden başladı, {0} simge geri gelmedi"
+
+#: Arayuz/TepsiUygulamasi.cs:99
+msgid ". Click for details."
+msgstr ". Ayrıntı için tıklayın."
+
+#: Arayuz/TepsiUygulamasi.cs:101
+msgid "Explorer restarted"
+msgstr "Explorer yeniden başladı"
+
+#: Arayuz/TepsiUygulamasi.cs:102
+msgid "{0} icons came back without restarting the apps. {1}."
+msgstr "{0} simge yeniden başlatmadan geri getirildi. {1}."
+
+#: Arayuz/TepsiUygulamasi.cs:112
+msgid "No snapshot; the first snapshot will be taken in {0} seconds"
+msgstr "Anlık görüntü yok; {0} saniye sonra ilk görüntü alınacak"
+
+#: Arayuz/TepsiUygulamasi.cs:131
+msgid "Could not read the tray; the taskbar may not be responding."
+msgstr "Tepsi okunamadı; görev çubuğu yanıt vermiyor olabilir."
+
+#: Arayuz/TepsiUygulamasi.cs:161
+msgid "Removed from the snapshot: "
+msgstr "Anlık görüntüden çıkarılan: "
+
+#: Arayuz/TepsiUygulamasi.cs:167
+msgid "Snapshot taken: {0} icons ({1})"
+msgstr "Anlık görüntü alındı: {0} simge ({1})"
+
+#: Arayuz/TepsiUygulamasi.cs:168
+msgid "Snapshot taken"
+msgstr "Anlık görüntü alındı"
+
+#: Arayuz/TepsiUygulamasi.cs:168
+msgid "{0} icons saved."
+msgstr "{0} simge kaydedildi."
+
+#: Arayuz/TepsiUygulamasi.cs:217
+msgid "Log created"
+msgstr "Günlük oluşturuldu"
+
+#: Arayuz/TepsiUygulamasi.cs:231
+msgid "Restarting the program to apply the new settings"
+msgstr "Yeni ayarlar için program yeniden başlatılıyor"
+
+#: Arayuz/TepsiUygulamasi.cs:239
+msgid "Could not restart the program: "
+msgstr "Program yeniden başlatılamadı: "
+
+#: Arayuz/TepsiUygulamasi.cs:247
+msgid "Program closed"
+msgstr "Program kapatıldı"
+
+#: Arayuz/UygulamaSimgesi.cs:21
+msgid "Cyan"
+msgstr "Camgöbeği"
+
+#: Arayuz/UygulamaSimgesi.cs:22
+msgid "Blue"
+msgstr "Mavi"
+
+#: Arayuz/UygulamaSimgesi.cs:23
+msgid "Amber"
+msgstr "Kehribar"
+
+#: Arayuz/UygulamaSimgesi.cs:24
+msgid "Dark gray (for a light taskbar)"
+msgstr "Koyu gri (açık görev çubuğu için)"
+
+#: Arayuz/UygulamaSimgesi.cs:25
+msgid "Light gray (for a dark taskbar)"
+msgstr "Açık gri (koyu görev çubuğu için)"
+
+#: Cekirdek/Depo.cs:34
+msgid "Could not read {0}: {1}"
+msgstr "{0} okunamadı: {1}"
+
+#: Cekirdek/Gecis.cs:53
+msgid "The files in this folder were copied by TrayRevive on {0:yyyy-MM-dd HH:mm} to{1}{2}{3}TrayRevive now uses that folder; you can delete this one.{4}"
+msgstr "Bu klasördeki dosyalar {0:yyyy-MM-dd HH:mm} tarihinde TrayRevive tarafından{1}{2}{3}klasörüne kopyalandı. TrayRevive artık orayı kullanıyor; bu klasörü silebilirsiniz.{4}"
+
+#: Cekirdek/Gecis.cs:55
+msgid "Tepsi Koruyucu data copied: {0} files, {1} -> {2}. The old folder was left in place."
+msgstr "Tepsi Koruyucu'nun verileri kopyalandı: {0} dosya, {1} -> {2}. Eski klasör yerinde bırakıldı."
+
+#: Cekirdek/Gecis.cs:57
+msgid "Could not copy Tepsi Koruyucu data: "
+msgstr "Tepsi Koruyucu'nun verileri kopyalanamadı: "
+
+#: Cekirdek/Gecis.cs:86
+msgid "The Tepsi Koruyucu startup entry was disabled in Task Manager; it was removed and no new one was added"
+msgstr "Tepsi Koruyucu'nun açılış kaydı Görev Yöneticisi'nde devre dışıydı; kaldırıldı, yenisi eklenmedi"
+
+#: Cekirdek/Gecis.cs:90
+msgid "Startup entry moved from Tepsi Koruyucu to {0}: {1}"
+msgstr "Açılış kaydı Tepsi Koruyucu adından {0} adına taşındı: {1}"
+
+#: Cekirdek/Gecis.cs:92
+msgid "Could not move the startup entry: "
+msgstr "Açılış kaydı taşınamadı: "
+
+#: Cekirdek/Okuyucular.cs:40
+msgid "Windows 10 toolbar"
+msgstr "Windows 10 araç çubuğu"
+
+#: Cekirdek/Okuyucular.cs:69
+msgid "visible area not found; "
+msgstr "görünür alan bulunamadı; "
+
+#: Cekirdek/Okuyucular.cs:70
+msgid "overflow area not found; "
+msgstr "taşma alanı bulunamadı; "
+
+#: Cekirdek/Okuyucular.cs:82
+msgid ": could not open Explorer; "
+msgstr ": Explorer açılamadı; "
+
+#: Cekirdek/Okuyucular.cs:84
+msgid ": could not allocate memory; "
+msgstr ": bellek ayrılamadı; "
+
+#: Cekirdek/Okuyucular.cs:87
+msgid ": no response; "
+msgstr ": yanıt yok; "
+
+#: Cekirdek/Okuyucular.cs:143
+msgid "Windows 11 registry + probing (experimental)"
+msgstr "Windows 11 kayıt defteri + yoklama (deneysel)"
+
+#: Cekirdek/Okuyucular.cs:179
+msgid "taskbar not responding; "
+msgstr "görev çubuğu yanıt vermiyor; "
+
+#: Cekirdek/Okuyucular.cs:184
+msgid "NotifyIconSettings empty or missing; "
+msgstr "NotifyIconSettings boş ya da yok; "
+
+#: Cekirdek/Surecler.cs:192
+msgid "PowerShell did not finish in 30 seconds"
+msgstr "PowerShell 30 saniyede bitmedi"
+
+#: Cekirdek/Surecler.cs:193
+msgid "Invoke-CommandInDesktopPackage exit code "
+msgstr "Invoke-CommandInDesktopPackage çıkış kodu "
+
+#: Cekirdek/Surecler.cs:198
+msgid "program file not found: "
+msgstr "program dosyası bulunamadı: "
+
+#: Cekirdek/Surecler.cs:211
+msgid "the app needs administrator rights (Windows error 740)"
+msgstr "uygulama yönetici yetkisi istiyor (Windows hata 740)"
+
+#: Cekirdek/Tani.cs:18
+msgid "TrayRevive diagnostics file, {0:yyyy-MM-dd HH:mm:ss}"
+msgstr "TrayRevive tanı dosyası, {0:yyyy-MM-dd HH:mm:ss}"
+
+#: Cekirdek/Tani.cs:19
+msgid "Windows: {0}, build {1}"
+msgstr "Windows: {0}, derleme {1}"
+
+#: Cekirdek/Tani.cs:21
+msgid "Taskbar: {0}, process {1}, responding: {2}"
+msgstr "Görev çubuğu: {0}, süreç {1}, yanıt veriyor: {2}"
+
+#: Cekirdek/Tani.cs:22
+msgid "Selected reader: {0}"
+msgstr "Seçilen okuyucu: {0}"
+
+#: Cekirdek/Tani.cs:25
+msgid "=== Toolbar reader (Windows 10) ==="
+msgstr "=== Araç çubuğu okuyucusu (Windows 10) ==="
+
+#: Cekirdek/Tani.cs:27
+#: Cekirdek/Tani.cs:61
+msgid "{0} icons. Warning: {1}"
+msgstr "{0} simge. Uyarı: {1}"
+
+#: Cekirdek/Tani.cs:28
+msgid "Last column: Shell_NotifyIconGetRect result for the same (window, ID). If icons in the overflow area"
+msgstr "Son sütun: aynı (pencere, kimlik) için Shell_NotifyIconGetRect sonucu. Taşma alanındaki"
+
+#: Cekirdek/Tani.cs:29
+msgid "also show 'yes', the probing method of the Windows 11 reader sees hidden icons too."
+msgstr "simgelerde de 'evet' çıkıyorsa Windows 11 okuyucusunun yoklama yöntemi gizli simgeleri de görür."
+
+#: Cekirdek/Tani.cs:31
+msgid "  {0,-8} {1,-6} {2,-30} ID {3,-6} window {4:X8} class {5,-30} GetRect: {6}  {7}"
+msgstr "  {0,-8} {1,-6} {2,-30} kimlik {3,-6} pencere {4:X8} sınıf {5,-30} GetRect: {6}  {7}"
+
+#: Cekirdek/Tani.cs:31
+msgid "hidden"
+msgstr "gizli"
+
+#: Cekirdek/Tani.cs:31
+#: Izleme/EkGorevCubuklari.cs:219
+msgid "yes"
+msgstr "evet"
+
+#: Cekirdek/Tani.cs:31
+#: Izleme/EkGorevCubuklari.cs:219
+msgid "no"
+msgstr "hayır"
+
+#: Cekirdek/Tani.cs:34
+msgid "=== Taskbars and displays ==="
+msgstr "=== Görev çubukları ve ekranlar ==="
+
+#: Cekirdek/Tani.cs:41
+msgid "  key missing"
+msgstr "  anahtar yok"
+
+#: Cekirdek/Tani.cs:51
+msgid "<{0} bytes>"
+msgstr "<{0} bayt>"
+
+#: Cekirdek/Tani.cs:59
+msgid "=== Registry reader (Windows 11, experimental) ==="
+msgstr "=== Kayıt defteri okuyucusu (Windows 11, deneysel) ==="
+
+#: Cekirdek/Tani.cs:63
+msgid "  {0,-30} ID {1,-6} window {2:X8}  {3}"
+msgstr "  {0,-30} kimlik {1,-6} pencere {2:X8}  {3}"
+
+#: Cekirdek/Yonetici.cs:69
+msgid "command line too long to pass to the helper"
+msgstr "komut satırı yardımcıya geçirilemeyecek kadar uzun"
+
+#: Cekirdek/Yonetici.cs:79
+msgid "could not open the administrator helper"
+msgstr "yönetici yardımcısı açılamadı"
+
+#: Cekirdek/Yonetici.cs:85
+msgid "administrator approval was not given"
+msgstr "yönetici izni verilmedi"
+
+#: Cekirdek/Yonetici.cs:87
+msgid "could not open the administrator helper: "
+msgstr "yönetici yardımcısı açılamadı: "
+
+#: Cekirdek/Yonetici.cs:93
+msgid "could not be closed even with administrator rights, not started"
+msgstr "yönetici yetkisiyle de kapatılamadı, başlatılmadı"
+
+#: Cekirdek/Yonetici.cs:94
+msgid "could not be started with administrator rights (details in the log)"
+msgstr "yönetici yetkisiyle başlatılamadı (ayrıntı günlükte)"
+
+#: Cekirdek/Yonetici.cs:95
+msgid "the message reached no window"
+msgstr "ileti hiçbir pencereye ulaşmadı"
+
+#: Cekirdek/Yonetici.cs:96
+msgid "the helper did not get administrator rights"
+msgstr "yardımcı yönetici yetkisi alamadı"
+
+#: Cekirdek/Yonetici.cs:97
+msgid "an invalid job was sent to the helper"
+msgstr "yardımcıya geçersiz iş gönderildi"
+
+#: Cekirdek/Yonetici.cs:98
+msgid "the administrator helper ended with an unexpected code: "
+msgstr "yönetici yardımcısı beklenmeyen kodla bitti: "
+
+#: Cekirdek/Yonetici.cs:108
+msgid "Administrator helper: no administrator rights, nothing done"
+msgstr "Yönetici yardımcısı: yönetici yetkisi yok, iş yapılmadı"
+
+#: Cekirdek/Yonetici.cs:117
+msgid "Administrator helper: "
+msgstr "Yönetici yardımcısı: "
+
+#: Cekirdek/Yonetici.cs:126
+msgid "Administrator helper: invalid job ({0}, {1})"
+msgstr "Yönetici yardımcısı: geçersiz iş ({0}, {1})"
+
+#: Cekirdek/Yonetici.cs:126
+msgid "no job"
+msgstr "iş yok"
+
+#: Cekirdek/Yonetici.cs:136
+msgid "Administrator helper: TaskbarCreated -> {0}: {1} windows, {2} sent"
+msgstr "Yönetici yardımcısı: TaskbarCreated -> {0}: {1} pencere, {2} gönderildi"
+
+#: Cekirdek/Yonetici.cs:145
+msgid "Administrator helper: could not close, not started: {0} ({1})"
+msgstr "Yönetici yardımcısı: kapatılamadı, başlatılmadı: {0} ({1})"
+
+#: Cekirdek/Yonetici.cs:155
+msgid "Administrator helper: started: {0}"
+msgstr "Yönetici yardımcısı: başlatıldı: {0}"
+
+#: Cekirdek/Yonetici.cs:156
+msgid "Administrator helper: could not start: {0} - {1}"
+msgstr "Yönetici yardımcısı: başlatılamadı: {0} - {1}"
+
+#: Izleme/EkGorevCubuklari.cs:57
+msgid "{0} taskbar ({1})"
+msgstr "{0} görev çubuğu ({1})"
+
+#: Izleme/EkGorevCubuklari.cs:68
+msgid "not searched yet"
+msgstr "henüz aranmadı"
+
+#: Izleme/EkGorevCubuklari.cs:77
+#: Izleme/EkGorevCubuklari.cs:83
+msgid "display unknown"
+msgstr "ekran belirsiz"
+
+#: Izleme/EkGorevCubuklari.cs:78
+#: Izleme/EkGorevCubuklari.cs:83
+msgid " (primary)"
+msgstr " (birincil)"
+
+#: Izleme/EkGorevCubuklari.cs:106
+msgid "FREEZE STARTED: {0} did not respond in 5 seconds"
+msgstr "DONMA BAŞLADI: {0} 5 saniyede yanıt vermedi"
+
+#: Izleme/EkGorevCubuklari.cs:111
+msgid "FREEZE ENDED: {0}, lasted about {1} s"
+msgstr "DONMA BİTTİ: {0}, yaklaşık {1} sn sürdü"
+
+#: Izleme/EkGorevCubuklari.cs:117
+msgid "A frozen extra taskbar closed (thread {0}); freeze record closed"
+msgstr "Donan ek görev çubuğu kapandı (iş parçacığı {0}), donma kaydı kapatıldı"
+
+#: Izleme/EkGorevCubuklari.cs:154
+msgid "DisplayFusion is running but no taskbar was found"
+msgstr "DisplayFusion çalışıyor ama görev çubuğu bulunamadı"
+
+#: Izleme/EkGorevCubuklari.cs:155
+msgid "DisplayFusion is not running"
+msgstr "DisplayFusion çalışmıyor"
+
+#: Izleme/EkGorevCubuklari.cs:156
+msgid "; Windows secondary: "
+msgstr "; Windows ikincil: "
+
+#: Izleme/EkGorevCubuklari.cs:160
+msgid "Extra taskbars: "
+msgstr "Ek görev çubukları: "
+
+#: Izleme/EkGorevCubuklari.cs:164
+msgid "    {0} visible DisplayFusion windows checked; displays: "
+msgstr "    DisplayFusion'ın {0} görünür penceresi incelendi; ekranlar: "
+
+#: Izleme/EkGorevCubuklari.cs:167
+msgid "    class {0}, position {1}"
+msgstr "    sınıf {0}, konum {1}"
+
+#: Izleme/EkGorevCubuklari.cs:175
+msgid "Watching extra taskbar: {0}, class {1}"
+msgstr "Ek görev çubuğu izleniyor: {0}, sınıf {1}"
+
+#: Izleme/EkGorevCubuklari.cs:177
+msgid "Extra taskbar gone: {0}"
+msgstr "Ek görev çubuğu artık yok: {0}"
+
+#: Izleme/EkGorevCubuklari.cs:198
+msgid "could not be read"
+msgstr "okunamadı"
+
+#: Izleme/EkGorevCubuklari.cs:204
+msgid "Displays:"
+msgstr "Ekranlar:"
+
+#: Izleme/EkGorevCubuklari.cs:207
+msgid "Windows main taskbar: {0}, display {1}, thread {2}"
+msgstr "Windows ana görev çubuğu: {0}, ekran {1}, iş parçacığı {2}"
+
+#: Izleme/EkGorevCubuklari.cs:210
+msgid "Windows secondary taskbar: {0}, visible {1}, thread {2}"
+msgstr "Windows ikincil görev çubuğu: {0}, görünür {1}, iş parçacığı {2}"
+
+#: Izleme/EkGorevCubuklari.cs:212
+msgid "No process whose name starts with {0} (in this session)."
+msgstr "Adı {0} ile başlayan süreç yok (bu oturumda)."
+
+#: Izleme/EkGorevCubuklari.cs:215
+msgid "{0} process {1}, visible top-level windows:"
+msgstr "{0} süreci {1}, görünür üst düzey pencereleri:"
+
+#: Izleme/EkGorevCubuklari.cs:219
+msgid "  class {0,-40} position {1,-32} taskbar shape: {2}, thread {3}"
+msgstr "  sınıf {0,-40} konum {1,-32} görev çubuğu biçimi: {2}, iş parçacığı {3}"
+
+#: Izleme/Izleyici.cs:41
+msgid "watching off"
+msgstr "izleme kapalı"
+
+#: Izleme/Izleyici.cs:73
+msgid "TaskbarCreated message received"
+msgstr "TaskbarCreated iletisi alındı"
+
+#: Izleme/Izleyici.cs:80
+msgid "Watching started. Reader: {0}"
+msgstr "İzleme başladı. Okuyucu: {0}"
+
+#: Izleme/Izleyici.cs:86
+msgid "Watching error: "
+msgstr "İzleme hatası: "
+
+#: Izleme/Izleyici.cs:103
+msgid "EXPLORER RESTARTED ({0})"
+msgstr "EXPLORER YENİDEN BAŞLADI ({0})"
+
+#: Izleme/Izleyici.cs:104
+msgid "Explorer restarted; waiting for it to settle"
+msgstr "Explorer yeniden başladı; sakinleşmesi bekleniyor"
+
+#: Izleme/Izleyici.cs:140
+msgid "Extra taskbar check error: "
+msgstr "Ek görev çubuğu denetimi hatası: "
+
+#: Izleme/Izleyici.cs:150
+msgid "No taskbar window"
+msgstr "Görev çubuğu penceresi yok"
+
+#: Izleme/Izleyici.cs:150
+msgid "FREEZE STARTED: taskbar did not respond in 5 seconds"
+msgstr "DONMA BAŞLADI: görev çubuğu 5 saniyede yanıt vermedi"
+
+#: Izleme/Izleyici.cs:151
+msgid "Taskbar not responding"
+msgstr "Görev çubuğu yanıt vermiyor"
+
+#: Izleme/Izleyici.cs:158
+msgid "FREEZE ENDED: lasted about {0} s"
+msgstr "DONMA BİTTİ: yaklaşık {0} sn sürdü"
+
+#: Izleme/Izleyici.cs:162
+msgid "taskbar process changed: {0} -> {1}"
+msgstr "görev çubuğu süreci değişti: {0} -> {1}"
+
+#: Izleme/Izleyici.cs:179
+msgid "Could not read the tray: "
+msgstr "Tepsi okunamadı: "
+
+#: Izleme/Izleyici.cs:189
+msgid "Icon disappeared: "
+msgstr "Simgesi kayboldu: "
+
+#: Izleme/Izleyici.cs:190
+msgid "Icon added: "
+msgstr "Simgesi eklendi: "
+
+#: Izleme/Izleyici.cs:196
+msgid "As of {0:HH:mm:ss}, {1} icons in the tray"
+msgstr "{0:HH:mm:ss} itibarıyla tepside {1} simge"
+
+#: Izleme/Izleyici.cs:204
+msgid "Running but icon missing: "
+msgstr "Çalıştığı hâlde simgesi eksik: "
+
+#: Izleme/Izleyici.cs:225
+msgid "Explorer restarted; icon count not settled yet ({0} -> {1})"
+msgstr "Explorer yeniden başladı; simge sayısı henüz oturmadı ({0} -> {1})"
+
+#: Izleme/Izleyici.cs:234
+msgid "Restart cause: {0}"
+msgstr "Yeniden başlama nedeni: {0}"
+
+#: Izleme/Izleyici.cs:241
+msgid "Explorer settled: {0} icons in the tray; {1} running with icon missing, {2} not running"
+msgstr "Explorer sakinleşti: tepside {0} simge; çalıştığı hâlde eksik {1}, çalışmayan {2}"
+
+#: Izleme/Izleyici.cs:242
+msgid "    Not running: "
+msgstr "    Çalışmayanlar: "
+
+#: Izleme/Izleyici.cs:249
+msgid "    TaskbarCreated -> {0}: {1} windows, {2} sent"
+msgstr "    TaskbarCreated -> {0}: {1} pencere, {2} gönderildi"
+
+#: Izleme/Izleyici.cs:250
+msgid ", {0} refused for lack of rights"
+msgstr ", {0} yetki nedeniyle reddedildi"
+
+#: Izleme/Izleyici.cs:260
+msgid "After the message: {0} came back"
+msgstr "İleti sonrası: geri gelen {0}"
+
+#: Izleme/Izleyici.cs:262
+msgid ", {0} still missing"
+msgstr ", hâlâ eksik {0}"
+
+#: Izleme/Izleyici.cs:276
+msgid "Explorer restarted at {0:HH:mm:ss}: {1}"
+msgstr "Explorer {0:HH:mm:ss}'de yeniden başladı: {1}"
+
+#: Izleme/KesintiNedeni.cs:45
+msgid "{0} Explorer crashed: {1}"
+msgstr "{0} Explorer çöktü: {1}"
+
+#: Izleme/KesintiNedeni.cs:47
+msgid "{0} Explorer was closed because it stopped responding: {1}"
+msgstr "{0} Explorer yanıt vermediği için kapatıldı: {1}"
+
+#: Izleme/KesintiNedeni.cs:49
+msgid "{0} Restart Manager {1}: {2}"
+msgstr "{0} Restart Manager {1}: {2}"
+
+#: Izleme/KesintiNedeni.cs:51
+msgid "{0} Windows Installer {1}: {2}"
+msgstr "{0} Windows Installer {1}: {2}"
+
+#: Izleme/KesintiNedeni.cs:53
+msgid "{0} Winlogon {1}: {2}"
+msgstr "{0} Winlogon {1}: {2}"
+
+#: Izleme/KesintiNedeni.cs:59
+msgid "could not read the event log: "
+msgstr "olay günlüğü okunamadı: "
+
+#: Izleme/KesintiNedeni.cs:63
+msgid "Explorer crashed"
+msgstr "Explorer çöktü"
+
+#: Izleme/KesintiNedeni.cs:64
+msgid "Windows closed Explorer because it froze"
+msgstr "Explorer donduğu için Windows tarafından kapatıldı"
+
+#: Izleme/KesintiNedeni.cs:65
+msgid "an installer restarted Explorer through Restart Manager"
+msgstr "bir kurulum Restart Manager ile Explorer'ı yeniden başlattı"
+
+#: Izleme/KesintiNedeni.cs:66
+msgid "the Windows shell stopped unexpectedly and was restarted"
+msgstr "Windows kabuğu beklenmedik şekilde durdu ve yeniden başlatıldı"
+
+#: Izleme/KesintiNedeni.cs:67
+msgid "no cause recorded in the event log (it may have been restarted by hand)"
+msgstr "olay günlüğünde bir neden kaydı yok (elle yeniden başlatma olabilir)"
+
+#: Izleme/KesintiNedeni.cs:68
+msgid " ({0} Windows Installer entries)"
+msgstr " ({0} Windows Installer kaydı)"
+
+#: Program.cs:33
+msgid "TrayRevive is already running. Double-click its tray icon to open the window."
+msgstr "TrayRevive zaten çalışıyor. Tepsideki simgesine çift tıklayarak pencereyi açabilirsiniz."
+
+#: Program.cs:41
+msgid "Tepsi Koruyucu (the older version of this program under its previous name) is running. Both could try to restart the same apps.\n\nFirst close Tepsi Koruyucu with Exit in its tray menu, then open TrayRevive again. Your settings and snapshot are moved on first start."
+msgstr "Tepsi Koruyucu (bu programın eski adıyla sürümü) çalışıyor. İkisi birlikte aynı uygulamaları yeniden başlatmaya kalkabilir.\n\nÖnce Tepsi Koruyucu'yu tepsi menüsünden Çıkış ile kapatın, sonra TrayRevive'ı yeniden açın. Ayarlarınız ve anlık görüntünüz ilk açılışta taşınır."
+
+#: Program.cs:53
+#: Program.cs:54
+msgid "Unexpected error: "
+msgstr "Beklenmeyen hata: "
+
+#: Program.cs:58
+msgid "Program started"
+msgstr "Program başladı"
+
+#: Program.cs:58
+msgid " (in the background)"
+msgstr " (arka planda)"
+

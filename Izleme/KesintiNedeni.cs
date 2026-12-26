@@ -42,30 +42,30 @@ namespace TrayRevive.Izleme
                         bool explorer = metin.IndexOf("explorer.exe", StringComparison.OrdinalIgnoreCase) >= 0;
 
                         if (saglayici == "Application Error" && e.Id == 1000 && explorer)
-                        { cokme = true; s.Ayrintilar.Add($"{zaman} Explorer çöktü: {metin}"); }
+                        { cokme = true; s.Ayrintilar.Add(Dil.M("{0} Explorer crashed: {1}", zaman, metin)); }
                         else if (saglayici == "Application Hang" && e.Id == 1002 && explorer)
-                        { donma = true; s.Ayrintilar.Add($"{zaman} Explorer yanıt vermediği için kapatıldı: {metin}"); }
+                        { donma = true; s.Ayrintilar.Add(Dil.M("{0} Explorer was closed because it stopped responding: {1}", zaman, metin)); }
                         else if (saglayici == "Microsoft-Windows-RestartManager")
-                        { rm = true; s.Ayrintilar.Add($"{zaman} Restart Manager {e.Id}: {metin}"); }
+                        { rm = true; s.Ayrintilar.Add(Dil.M("{0} Restart Manager {1}: {2}", zaman, e.Id, metin)); }
                         else if (saglayici == "MsiInstaller" && (e.Id == 1033 || e.Id == 1034 || e.Id == 1035 || e.Id == 1040))
-                        { kurulumlar.Add(metin); s.Ayrintilar.Add($"{zaman} Windows Installer {e.Id}: {metin}"); }
+                        { kurulumlar.Add(metin); s.Ayrintilar.Add(Dil.M("{0} Windows Installer {1}: {2}", zaman, e.Id, metin)); }
                         else if (saglayici.IndexOf("Winlogon", StringComparison.OrdinalIgnoreCase) >= 0 && explorer)
-                        { kabuk = true; s.Ayrintilar.Add($"{zaman} Winlogon {e.Id}: {metin}"); }
+                        { kabuk = true; s.Ayrintilar.Add(Dil.M("{0} Winlogon {1}: {2}", zaman, e.Id, metin)); }
                     }
                 }
             }
             catch (Exception ex)
             {
-                s.Ozet = "olay günlüğü okunamadı: " + ex.Message;
+                s.Ozet = Dil.M("could not read the event log: ") + ex.Message;
                 return s;
             }
 
-            if (cokme) s.Ozet = "Explorer çöktü";
-            else if (donma) s.Ozet = "Explorer donduğu için Windows tarafından kapatıldı";
-            else if (rm) s.Ozet = "bir kurulum Restart Manager ile Explorer'ı yeniden başlattı";
-            else if (kabuk) s.Ozet = "Windows kabuğu beklenmedik şekilde durdu ve yeniden başlatıldı";
-            else s.Ozet = "olay günlüğünde bir neden kaydı yok (elle yeniden başlatma olabilir)";
-            if (rm && kurulumlar.Count > 0) s.Ozet += " (" + kurulumlar.Count + " Windows Installer kaydı)";
+            if (cokme) s.Ozet = Dil.M("Explorer crashed");
+            else if (donma) s.Ozet = Dil.M("Windows closed Explorer because it froze");
+            else if (rm) s.Ozet = Dil.M("an installer restarted Explorer through Restart Manager");
+            else if (kabuk) s.Ozet = Dil.M("the Windows shell stopped unexpectedly and was restarted");
+            else s.Ozet = Dil.M("no cause recorded in the event log (it may have been restarted by hand)");
+            if (rm && kurulumlar.Count > 0) s.Ozet += Dil.M(" ({0} Windows Installer entries)", kurulumlar.Count);
             return s;
         }
     }
