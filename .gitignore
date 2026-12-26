@@ -1,0 +1,19 @@
+# Derleme çıktıları
+bin/
+obj/
+yayin/
+*.zip
+
+# Visual Studio ve Rider
+.vs/
+.idea/
+*.user
+*.suo
+
+# Syncthing
+.stfolder/
+.stversions/
+~syncthing~*.tmp
+
+# Simge üretme betiği
+__pycache__/
